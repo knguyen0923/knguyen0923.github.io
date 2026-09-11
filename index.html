@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  BENTO PORTFOLIO STARTER
+  ============================================================
+  Replace-me checklist:
+    1. Name, role, location            → .identity block
+    2. Everything else in [brackets]   → search "[" and "REPLACE"
+    3. The one real number             → search "ADD:"
+    4. Video clips                     → search "VIDEO SLOT" (4 places)
+    5. Company logos                   → search "LOGO SLOT"
+    6. Photos                          → search "PHOTO SLOT"
+    7. Projects                        → <section id="work">
+    8. AMA answers                     → <section id="experience">
+    9. Resume                          → already wired to Kenneth_Nguyen_Resume.pdf
+                                          at the repo root; swap the file or update
+                                          the href in .contact .links if it's renamed
+    10. og:url                         → update once deployed, see REPLACE near <head>
+
+  Video guidance:
+    - Encode to MP4 (h264) + WebM, muted, ~10-20s, under 2MB.
+      ffmpeg -i in.mov -vf scale=1280:-2 -crf 28 -an out.mp4
+    - Always set a poster image so the tile has something before load.
+    - Below-the-fold videos use preload="none" + loading="lazy".
+
+  Resizing a tile:
+    Grid spans 6 columns. Add/swap a tile's .s2/.s3/.s4/.s6 class to
+    change its width (2/3/4/6 of 6 columns) and .r2/.r3 to make it
+    span extra rows. See ".bento" and the "grid" section in <style>.
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function () {
+  var saved = localStorage.getItem('theme');
+  var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+<title>K. Nguyen — Software Engineer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzYzRDQ3MSIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMjMzMzI5Ij5LPC90ZXh0Pjwvc3ZnPg==">
+<meta name="description" content="Machine learning engineer portfolio — models, the APIs under them, and the interfaces on top. Featuring Equi-Metrics, Synthony, and Fih.">
+<!-- REPLACE: og:url once deployed (see README > Deploying for the exact domain) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K. Nguyen">
+<meta property="og:url" content="https://knguyen0923.github.io/">
+<meta property="og:title" content="K. Nguyen — Software Engineer">
+<meta property="og:description" content="Machine learning engineer portfolio — models, the APIs under them, and the interfaces on top. Featuring Equi-Metrics, Synthony, and Fih.">
+<!-- REPLACE: once you have a real screenshot (1200x630), add it and uncomment:
+<meta property="og:image" content="https://knguyen0923.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+-->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="K. Nguyen — Software Engineer">
+<meta name="twitter:description" content="Machine learning engineer portfolio — models, the APIs under them, and the interfaces on top.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400;12..96,75..100,500;12..96,75..100,700;12..96,75..100,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Ramp: #69FFF1 → #63D471 → #63A46C → #6A7152 → #233329 */
+  --paper:#233329;        /* deepest step, page ground */
+  --panel:#2B3B30;        /* tile surface, one step up */
+  --moss:#3D4231;         /* olive tile, darkened #6A7152 */
+  --sage:#63A46C;
+  --leaf:#63D471;
+  --ink:#E6EFE4;          /* warm off-white, never pure #fff */
+  --ink-soft:#A9BCA9;
+  --ink-faint:#7E8F7E;
+  --accent:#69FFF1;       /* one use only: the contact strip */
+  --line:rgba(99,164,108,.22);
+  --line-strong:rgba(99,164,108,.42);
+  --radius:4px;
+  --gap:10px;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --prose:"Newsreader",Georgia,serif;
+
+  /* theme-only roles: dark is the default, light overrides below.
+     --paper/--leaf/--accent stay fixed brand fills across both themes;
+     these three exist because bright leaf/cyan text and dark-on-dark
+     borders that read fine on --paper go nearly invisible on a light page. */
+  --ground:var(--paper);
+  --leaf-ink:var(--leaf);
+  --focus:var(--accent);
+}
+
+:root[data-theme="light"]{
+  --ground:#E9F0E5;
+  --panel:#F7FAF5;
+  --moss:#E3E6D2;
+  --ink:#233329;
+  --ink-soft:#46594A;
+  --ink-faint:#6B7C6E;
+  --leaf-ink:#1F7A3D;   /* leaf hue, darkened for text contrast on a light page */
+  --focus:#0E7D72;      /* cyan hue, darkened — accent itself fails contrast on light */
+  --line:rgba(35,51,41,.14);
+  --line-strong:rgba(35,51,41,.28);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--display);
+  font-size:16px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  padding:var(--gap);
+}
+
+.wrap{max-width:1180px;margin:0 auto}
+
+a{color:inherit}
+
+:focus-visible{
+  outline:2px solid var(--focus);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+/* ---------- skip link ---------- */
+/* lets keyboard/screen-reader users jump past the ~15 focusable concept-graph
+   nodes straight to the project write-ups, instead of tabbing through all of them */
+.skip-link{
+  position:absolute;
+  top:0;left:0;
+  transform:translateY(-120%);
+  background:var(--leaf);
+  color:var(--paper);
+  font-weight:500;
+  font-size:.85rem;
+  padding:10px 16px;
+  border-radius:0 0 var(--radius) 0;
+  z-index:10;
+  transition:transform .14s ease;
+}
+
+.skip-link:focus{transform:translateY(0)}
+
+/* tabindex="-1" landing target for the skip link -- not a real tab stop,
+   so it doesn't need its own focus ring */
+#work:focus{outline:none}
+
+/* ---------- theme toggle ---------- */
+
+.theme-row{display:flex;justify-content:flex-end;padding:2px 2px 10px}
+
+.theme-toggle{
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  background:none;
+  color:var(--ink-soft);
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius);
+  cursor:pointer;
+  transition:background .14s ease,color .14s ease;
+}
+
+.theme-toggle:hover{background:rgba(99,164,108,.1);color:var(--ink)}
+
+.theme-toggle svg{width:18px;height:18px;display:block}
+
+:root:not([data-theme="light"]) .theme-toggle .icon-sun{display:none}
+:root[data-theme="light"] .theme-toggle .icon-moon{display:none}
+
+/* ---------- grid ---------- */
+
+.bento{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:var(--gap);
+  grid-auto-flow:dense;
+}
+
+.tile{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+  min-width:0;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+
+.tile--ink{background:var(--moss);color:var(--ink);border-color:rgba(106,113,82,.9)}
+.tile--accent{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.tile--bare{background:transparent;border-style:dashed;border-color:var(--line-strong)}
+.tile--flush{padding:0;overflow:hidden}
+
+/* to resize a tile in the markup, swap its span class:
+   .s2/.s3/.s4/.s6 = width in columns (out of 6), .r2/.r3 = extra row height */
+.s2{grid-column:span 2}
+.s3{grid-column:span 3}
+.s4{grid-column:span 4}
+.s6{grid-column:span 6}
+.r2{grid-row:span 2}
+.r3{grid-row:span 3}
+
+/* ---------- identity ---------- */
+
+.identity{justify-content:space-between;gap:34px;padding:30px}
+
+.identity h1{
+  font-family:var(--display);
+  font-weight:800;
+  font-stretch:78%;
+  font-size:clamp(2.9rem,7.2vw,5.4rem);
+  line-height:.92;
+  letter-spacing:-.03em;
+}
+
+.identity .role{
+  font-family:var(--prose);
+  font-size:clamp(1.05rem,1.7vw,1.3rem);
+  line-height:1.5;
+  color:var(--ink-soft);
+  max-width:42ch;
+  margin-top:18px;
+}
+
+.identity .role em{color:var(--ink);font-style:normal;font-weight:500}
+
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 26px;
+  font-size:.8rem;
+  color:var(--ink-soft);
+  border-top:1px solid var(--line);
+  padding-top:16px;
+}
+
+.meta b{font-weight:500;color:var(--ink)}
+
+/* ---------- media / video slots ---------- */
+
+.media{
+  position:relative;
+  width:100%;
+  flex:1;
+  min-height:150px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0,0,0,.18) 0 9px,
+      transparent 9px 18px
+    ),
+    #35473A;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+
+.media video,.media img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.media-note{
+  position:relative;
+  font-size:.7rem;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--ink-soft);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:2px;
+  padding:5px 10px;
+}
+
+.media--tall{min-height:280px}
+.media--wide{aspect-ratio:16/9;min-height:0}
+
+/* ---------- small tiles ---------- */
+
+.tile h2{
+  font-size:.76rem;
+  font-weight:500;
+  letter-spacing:.01em;
+  color:var(--ink-faint);
+  margin-bottom:12px;
+}
+
+.tile--ink h2{color:rgba(230,239,228,.5)}
+.tile--accent h2{color:rgba(35,51,41,.6)}
+
+.figure{
+  font-weight:800;
+  font-stretch:82%;
+  font-size:clamp(2rem,3.6vw,2.9rem);
+  line-height:1;
+  letter-spacing:-.025em;
+}
+
+.figure + p{
+  font-family:var(--prose);
+  font-size:.95rem;
+  line-height:1.45;
+  margin-top:10px;
+  color:var(--ink-soft);
+}
+
+.tile--ink .figure + p{color:rgba(230,239,228,.68)}
+.tile--accent .figure + p{color:rgba(35,51,41,.72)}
+
+.now-list{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:.92rem}
+
+.now-list li{display:flex;gap:12px;align-items:baseline}
+
+.now-list span{
+  color:var(--ink-faint);
+  font-size:.78rem;
+  flex:0 0 58px;
+}
+
+.tile--ink .now-list span{color:var(--sage)}
+
+/* ---------- contact strip ---------- */
+
+.contact{
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:18px;
+  padding:18px 24px;
+}
+
+.contact p{font-family:var(--prose);font-size:1.05rem}
+
+.links{display:flex;flex-wrap:wrap;gap:8px}
+
+.links a{
+  text-decoration:none;
+  font-size:.85rem;
+  font-weight:500;
+  padding:8px 15px;
+  border:1px solid rgba(230,239,228,.26);
+  border-radius:2px;
+  transition:background .14s ease;
+}
+
+.links a:hover{background:rgba(230,239,228,.1)}
+
+.links a.links--primary{
+  background:var(--leaf);
+  color:var(--paper);
+  border-color:var(--leaf);
+}
+
+.links a.links--primary:hover{background:#79e086}
+
+/* ---------- section headers ---------- */
+
+.band{margin:52px 0 16px;display:flex;align-items:baseline;gap:18px}
+
+.band h2{
+  font-size:1.12rem;
+  font-weight:700;
+  font-stretch:82%;
+  letter-spacing:-.01em;
+}
+
+.band p{
+  font-family:var(--prose);
+  font-size:.95rem;
+  color:var(--ink-soft);
+}
+
+/* ---------- concept graph ---------- */
+
+.graph-tile{padding:0;overflow:hidden}
+
+#graph{display:block;width:100%;height:auto;background:#1E2B24;cursor:default}
+
+#graph .gl{stroke:rgba(99,164,108,.3);stroke-width:1;transition:opacity .16s ease}
+#graph .gn{transition:opacity .16s ease;cursor:grab;touch-action:none}
+#graph .gn:active{cursor:grabbing}
+#graph .gn-concept{fill:var(--sage)} /* fallback if colorIndex is ever missing */
+#graph .gn-project{fill:#E6EFE4} /* projects stay off-white, distinct from every concept color */
+
+/* Concept nodes get a fixed-order categorical palette instead of one shared
+   green, so distinct concepts read apart at a glance -- a deliberate step
+   away from the site's restrained palette for this one diagram. Colors are
+   validated (lightness band, CVD separation, contrast) against this tile's
+   #1E2B24 background; every concept also keeps its text label, which is the
+   required fallback for the two nodes whose hues sit closest together. Order
+   is fixed and maps to array position in GRAPH.concepts -- never reassign by
+   meaning, only by adding/removing slots. */
+#graph .gn-c0{fill:#3987e5}
+#graph .gn-c1{fill:#d95926}
+#graph .gn-c2{fill:#199e70}
+#graph .gn-c3{fill:#c98500}
+#graph .gn-c4{fill:#d55181}
+#graph .gn-c5{fill:#0f9c0f}
+#graph .gn-c6{fill:#9085e9}
+#graph .gn-c7{fill:#e66767}
+
+/* #graph's background is fixed dark in both themes (see #graph above), so
+   its fills/text are hardcoded to the dark-mode ink values rather than the
+   theme-aware --ink/--ink-soft vars, which would go dark-on-dark in light mode */
+#graph .gt{
+  font-family:var(--display);
+  font-size:11px;
+  fill:#A9BCA9;
+  pointer-events:none;
+  transition:opacity .16s ease;
+}
+
+#graph .gt-project{fill:#E6EFE4;font-weight:700;font-size:12px}
+
+/* focus state: cyan marks what's active */
+#graph.is-focused .gl,
+#graph.is-focused .gn,
+#graph.is-focused .gt{opacity:.15}
+
+#graph.is-focused .on{opacity:1}
+#graph .gl.on{stroke:var(--accent);stroke-width:1.7}
+/* a ring, not a fill swap -- keeps the project(white)/concept(hue) fill
+   visible on active nodes, so you can still tell them apart while focused */
+#graph .gn.on{stroke:var(--accent);stroke-width:2px}
+#graph .gt.on{fill:#E6EFE4}
+
+.threads-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  padding:15px 16px;
+  border-top:1px solid var(--line);
+  list-style:none;
+}
+
+.thread-pill{
+  font:inherit;
+  font-size:.77rem;
+  color:var(--ink-soft);
+  background:none;
+  border:1px solid var(--line-strong);
+  border-radius:2px;
+  padding:5px 10px;
+  cursor:pointer;
+  transition:background .14s ease,border-color .14s ease;
+}
+
+.thread-pill:hover,.thread-pill.on{background:rgba(99,164,108,.1);border-color:var(--accent)}
+
+.threads-list b{color:var(--ink);font-weight:500}
+
+.graph-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  padding:11px 16px;
+  border-top:1px solid var(--line);
+  font-size:.77rem;
+}
+
+.graph-hint{color:var(--ink-faint)}
+
+.graph-reset{
+  font:inherit;
+  font-size:.76rem;
+  font-weight:500;
+  color:var(--ink);
+  background:none;
+  border:1px solid var(--line-strong);
+  border-radius:2px;
+  padding:5px 11px;
+  cursor:pointer;
+  transition:background .14s ease;
+  flex:none;
+}
+
+.graph-reset:hover{background:rgba(99,164,108,.1)}
+
+/* ---------- projects ---------- */
+
+.proj{padding:0;overflow:hidden}
+
+.proj-body{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
+
+.proj-body h3{
+  font-size:1.28rem;
+  font-weight:700;
+  font-stretch:84%;
+  letter-spacing:-.015em;
+}
+
+.proj-body .problem{
+  font-family:var(--prose);
+  font-size:1rem;
+  line-height:1.55;
+  color:var(--ink-soft);
+}
+
+.outcome{
+  font-family:var(--prose);
+  font-size:1.02rem;
+  line-height:1.5;
+  color:var(--ink);
+  border-left:2px solid var(--leaf);
+  padding-left:13px;
+}
+
+.owned{font-size:.85rem;color:var(--ink-soft)}
+.owned b{font-weight:500;color:var(--ink)}
+
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+
+.stack li{
+  list-style:none;
+  font-size:.74rem;
+  font-weight:500;
+  padding:4px 9px;
+  border:1px solid var(--line-strong);
+  border-radius:2px;
+  color:var(--ink-soft);
+}
+
+.proj-links{display:flex;gap:16px;font-size:.85rem;font-weight:500}
+
+.proj-links a{
+  color:var(--leaf-ink);
+  text-decoration:none;
+  border-bottom:1px solid rgba(99,212,113,.35);
+  padding-bottom:1px;
+}
+
+.proj-links a:hover{border-bottom-color:var(--leaf-ink)}
+
+.proj--hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch}
+.proj--hero .media{min-height:100%}
+
+/* ---------- AMA experience ---------- */
+
+.ama{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+
+.role-row + .role-row{border-top:1px solid var(--line)}
+
+.role-head{
+  width:100%;
+  background:none;
+  border:0;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  text-align:left;
+  display:grid;
+  grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr) auto 22px;
+  align-items:center;
+  gap:18px;
+  padding:16px 20px;
+  transition:background .14s ease;
+}
+
+.role-head:hover{background:rgba(99,212,113,.06)}
+
+/* LOGO SLOT — swap .logo contents for <img src="logos/acme.svg" alt="Acme"> */
+.logo{
+  width:44px;height:44px;
+  border-radius:2px;
+  background:var(--sage);
+  color:var(--paper);
+  display:grid;place-items:center;
+  font-size:.76rem;font-weight:700;
+  letter-spacing:-.01em;
+  overflow:hidden;
+}
+
+.logo img{width:100%;height:100%;object-fit:contain}
+
+.role-title{font-weight:700;font-size:1.02rem;letter-spacing:-.01em}
+.role-co{font-weight:400;color:var(--ink-soft)}
+.role-stack{font-size:.8rem;color:var(--ink-soft)}
+.role-dates{font-size:.82rem;color:var(--ink-faint);white-space:nowrap}
+
+.chev{
+  width:11px;height:11px;
+  border-right:1.6px solid var(--ink-soft);
+  border-bottom:1.6px solid var(--ink-soft);
+  transform:rotate(45deg);
+  transition:transform .2s ease;
+  justify-self:end;
+  margin-top:-4px;
+}
+
+.role-head[aria-expanded="true"] .chev{transform:rotate(-135deg);margin-top:3px}
+
+.role-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.role-head[aria-expanded="true"] + .role-panel{grid-template-rows:1fr}
+.role-panel > div{overflow:hidden}
+
+.qa{padding:6px 20px 26px 82px;display:flex;flex-direction:column;gap:22px;max-width:78ch}
+
+.qa h4{
+  font-size:.95rem;
+  font-weight:700;
+  letter-spacing:-.005em;
+  margin-bottom:7px;
+}
+
+.qa p{
+  font-family:var(--prose);
+  font-size:1.05rem;
+  line-height:1.7;
+  letter-spacing:.004em;
+  color:#C7D6C5;
+}
+
+/* PHOTO SLOT */
+.shots{display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}
+
+/* fixed dark background regardless of theme, so border/text are hardcoded
+   dark-mode values rather than the theme-aware vars (see #graph above) */
+.shot{
+  width:168px;height:112px;
+  border:1px solid rgba(99,164,108,.42);
+  border-radius:2px;
+  background:
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.18) 0 9px,transparent 9px 18px),
+    #35473A;
+  display:grid;place-items:center;
+  font-size:.68rem;
+  color:#A9BCA9;
+  overflow:hidden;
+}
+
+.shot img{width:100%;height:100%;object-fit:cover}
+
+footer{
+  margin:56px 0 20px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  font-size:.8rem;
+  color:var(--ink-faint);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+/* ---------- entrance: one orchestrated reveal ---------- */
+
+@media (prefers-reduced-motion:no-preference){
+  .bento > .tile{opacity:0;animation:rise .5s cubic-bezier(.2,.7,.3,1) forwards}
+  .bento > .tile:nth-child(1){animation-delay:.04s}
+  .bento > .tile:nth-child(2){animation-delay:.10s}
+  .bento > .tile:nth-child(3){animation-delay:.16s}
+  .bento > .tile:nth-child(4){animation-delay:.21s}
+  .bento > .tile:nth-child(5){animation-delay:.26s}
+  @keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width:880px){
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .s4,.s6,.s3{grid-column:span 2}
+  .r2,.r3{grid-row:auto}
+  .proj--hero{grid-template-columns:1fr}
+  .role-head{
+    grid-template-columns:38px 1fr 18px;
+    grid-template-areas:"logo title chev" ". stack ." ". dates .";
+    gap:6px 14px;
+  }
+  .logo{grid-area:logo;width:38px;height:38px;align-self:start}
+  .role-title{grid-area:title}
+  .role-stack{grid-area:stack}
+  .role-dates{grid-area:dates}
+  .chev{grid-area:chev;align-self:start;margin-top:12px}
+  .qa{padding-left:20px}
+}
+
+@media (max-width:560px){
+  :root{--gap:8px}
+  .bento{grid-template-columns:1fr}
+  .s2,.s3,.s4,.s6{grid-column:span 1}
+  .identity{padding:24px}
+  .shot{width:100%;height:150px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#work">Skip to selected work</a>
+<div class="wrap">
+
+<div class="theme-row">
+  <button class="theme-toggle" id="themeToggle" type="button">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2"/>
+      <path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7"/>
+    </svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"/>
+    </svg>
+  </button>
+</div>
+
+<!-- ============ HERO BENTO ============ -->
+<main class="bento">
+
+  <section class="tile identity s4 r2">
+    <div>
+      <!-- REPLACE: your name as you want it read -->
+      <h1>K.<br>Nguyen</h1>
+      <p class="role">
+        I build machine learning into things people actually use — <em>the
+        model, the API under it, and the interface on top</em>. Recently
+        that's meant sheet music from audio, race predictions from pedigree
+        data, and a fish that answers questions.
+      </p>
+    </div>
+    <div class="meta">
+      <!-- REPLACE: location -->
+      <span>[City, State]</span>
+      <span>Python · C++ · TypeScript</span>
+      <!-- REPLACE: what you're actually looking for -->
+      <span><b>Open to</b> new-grad ML and backend roles</span>
+    </div>
+  </section>
+
+  <section class="tile tile--flush s2 r2">
+    <!-- PHOTO SLOT — a real photo of you or your desk reads warmer than an avatar -->
+    <div class="media media--tall">
+      <span class="media-note">Photo slot</span>
+    </div>
+  </section>
+
+  <section class="tile tile--flush s3">
+    <!-- VIDEO SLOT 1 — above the fold, so preload it -->
+    <div class="media media--wide">
+      <!--
+      <video poster="clips/reel-poster.jpg" autoplay muted loop playsinline>
+        <source src="clips/reel.webm" type="video/webm">
+        <source src="clips/reel.mp4" type="video/mp4">
+      </video>
+      -->
+      <span class="media-note">Video slot — 16:9 loop</span>
+    </div>
+  </section>
+
+  <section class="tile tile--ink s3">
+    <h2>Currently</h2>
+    <ul class="now-list">
+      <li><span>Building</span> Synthony — audio to playable sheet music</li>
+      <!-- REPLACE: these two are yours to fill -->
+      <li><span>Reading</span> [book]</li>
+      <li><span>Learning</span> [topic]</li>
+    </ul>
+  </section>
+
+  <section class="tile tile--ink contact s6">
+    <p>Looking for a team where I can own a model and the service around it.</p>
+    <div class="links">
+      <!-- REPLACE: email -->
+      <a class="links--primary" href="mailto:you@example.com">Email me</a>
+      <a href="https://github.com/knguyen0923">GitHub</a>
+      <!-- REPLACE: linkedin -->
+      <a href="https://linkedin.com/in/">LinkedIn</a>
+      <a href="Kenneth_Nguyen_Resume.pdf">Resume</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ CONCEPT GRAPH ============ -->
+<section id="threads">
+  <div class="band">
+    <h2>What keeps showing up</h2>
+    <p>Seven public repos, linked to the ideas underneath them.</p>
+  </div>
+
+  <div class="tile graph-tile">
+    <svg id="graph" viewBox="0 0 900 440" role="img"
+         aria-label="A network graph linking each project to the concepts it uses. Concepts shared by several projects appear as larger nodes. Drag a node to move it.">
+    </svg>
+    <div class="graph-bar">
+      <span class="graph-hint">Click a node to see what's connected, drag to move it</span>
+      <button class="graph-reset" id="graphReset" type="button">Reset layout</button>
+    </div>
+    <ul class="threads-list" id="threadsList"></ul>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="work" tabindex="-1">
+  <div class="band">
+    <h2>Selected work</h2>
+    <p>Three I can talk about in depth. The rest live on GitHub.</p>
+  </div>
+
+  <div class="bento">
+
+    <article class="tile proj proj--hero s6">
+      <!-- VIDEO SLOT — screen-record picking a race and running the model -->
+      <div class="media">
+        <!--
+        <video poster="clips/equi-poster.jpg" preload="none" muted loop playsinline controls>
+          <source src="clips/equi.mp4" type="video/mp4">
+        </video>
+        -->
+        <span class="media-note">Video slot — demo walkthrough</span>
+      </div>
+      <div class="proj-body">
+        <h3>Equi-Metrics</h3>
+        <p class="problem">
+          Horse racing results depend on pedigree, past form, and the shape of
+          the field — signals that live in different places and don't combine
+          cleanly. Started as a capstone and grew into a deployed app.
+        </p>
+        <p class="outcome">
+          Elo ratings plus sire, damsire, and dam features trained across
+          XGBRanker, CatBoost, LightGBM, and a tuned neural net. XGBRanker
+          serves live inference.
+          <!-- ADD: the number. Ranking accuracy, NDCG, top-3 hit rate,
+               whatever you measured. This line is where a recruiter decides
+               whether to keep reading. -->
+        </p>
+        <p class="owned">
+          <b>I built</b> the feature pipeline, the model comparison, the
+          FastAPI inference service, and the React frontend.
+        </p>
+        <ul class="stack">
+          <li>Python</li><li>XGBoost</li><li>FastAPI</li><li>MongoDB</li><li>React</li>
+        </ul>
+        <div class="proj-links">
+          <a href="https://equi-metrics.vercel.app">Live app</a>
+          <a href="https://equi-metrics-api.onrender.com/docs">API docs</a>
+          <a href="https://github.com/knguyen0923/Equi-Metrics">Source</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="tile proj s3">
+      <!-- VIDEO SLOT — this is the one. Film the fish talking back.
+           Physical hardware beats a screen recording every time. -->
+      <div class="media media--wide">
+        <span class="media-note">Video slot — the fish, talking</span>
+      </div>
+      <div class="proj-body">
+        <h3>Fih</h3>
+        <p class="problem">
+          A voice assistant with no local server, no relay machine, and no
+          wake-word engine — just an ESP32 and a button.
+        </p>
+        <p class="outcome">
+          Push to talk, release, hear a spoken reply. Between questions it's
+          an ordinary Bluetooth speaker, with two DC motors that speed up and
+          slow down against whatever's playing.
+        </p>
+        <ul class="stack">
+          <li>C++</li><li>ESP32</li><li>Gemini API</li><li>Bluetooth A2DP</li>
+        </ul>
+        <div class="proj-links">
+          <a href="https://github.com/knguyen0923/Fih">Source</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="tile proj s3">
+      <!-- VIDEO SLOT — audio in, three scores rendering out -->
+      <div class="media media--wide">
+        <span class="media-note">Video slot — transcription run</span>
+      </div>
+      <div class="proj-body">
+        <h3>Synthony</h3>
+        <p class="problem">
+          Learning a song by ear is slow, and the sheet music you can find is
+          rarely at the difficulty you need.
+        </p>
+        <p class="outcome">
+          Takes a file, a YouTube or Spotify link, or a scanned QR code and
+          returns three MusicXML scores at easy, medium, and hard. Full mixes
+          get separated into stems and rearranged for two hands.
+        </p>
+        <ul class="stack">
+          <li>Python</li><li>Source separation</li><li>MusicXML</li><li>FastAPI</li>
+        </ul>
+        <div class="proj-links">
+          <a href="https://github.com/knguyen0923/Synthony">Source</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ AMA ============ -->
+<section id="experience">
+  <div class="band">
+    <h2>The longer version</h2>
+    <p>Open one to read how it actually went.</p>
+  </div>
+
+  <div class="ama">
+
+    <!--
+      WHEN YOU HAVE AN INTERNSHIP OR JOB, copy this row in above the others:
+
+      <div class="role-row">
+        <button class="role-head" aria-expanded="false" aria-controls="pJob">
+          <span class="logo"><img src="logos/company.svg" alt="Company"></span>
+          <span class="role-title">Title <span class="role-co">· Company</span></span>
+          <span class="role-stack">Stack · Stack</span>
+          <span class="role-dates">2026</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="role-panel" id="pJob"><div>
+          <div class="qa"> ...same four questions... </div>
+        </div></div>
+      </div>
+    -->
+
+    <div class="role-row">
+      <button class="role-head" aria-expanded="true" aria-controls="p1">
+        <span class="logo">EM</span>
+        <span class="role-title">Equi-Metrics <span class="role-co">· capstone, then shipped</span></span>
+        <span class="role-stack">Python · XGBoost · FastAPI · React</span>
+        <!-- REPLACE: real dates -->
+        <span class="role-dates">[2025 — 2026]</span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="role-panel" id="p1"><div>
+        <div class="qa">
+          <div>
+            <h4>What did I actually build?</h4>
+            <p>
+              Elo ratings and pedigree features — sire, damsire, and dam
+              statistics — trained against four ranking models and compared
+              head to head. XGBRanker won and is the one wired up for live
+              inference behind a FastAPI service, with MongoDB holding auth
+              and simulation history and a React frontend for picking a real
+              historical race or assembling a hypothetical field.
+            </p>
+          </div>
+          <div>
+            <h4>The hardest problem I hit</h4>
+            <p>
+              [The honest one. Ranking problems have a specific trap —
+              leakage from future races, or a metric that looks great and
+              means nothing. Whichever it was, say what you tried first and
+              why it didn't work. This is the answer people actually read.]
+            </p>
+          </div>
+          <div>
+            <h4>What I'd do differently</h4>
+            <p>
+              [Something real. You benchmarked four models — if you'd pick a
+              different starting point now, or structure the features
+              differently, that's a strong answer.]
+            </p>
+          </div>
+          <div>
+            <h4>Why I built it</h4>
+            <p>
+              [Why horse racing specifically? The personal reason is worth
+              more here than a technical one — it's the thing no other
+              candidate's portfolio has.]
+            </p>
+          </div>
+          <!-- PHOTO SLOT — model comparison plots, feature importance charts,
+               a screenshot of the deployed app -->
+          <div class="shots">
+            <div class="shot">Photo slot</div>
+            <div class="shot">Photo slot</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="role-row">
+      <button class="role-head" aria-expanded="false" aria-controls="p2">
+        <span class="logo">FH</span>
+        <span class="role-title">Fih <span class="role-co">· ESP32 voice assistant</span></span>
+        <span class="role-stack">C++ · ESP32 · Gemini · Bluetooth</span>
+        <span class="role-dates">[2026]</span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="role-panel" id="p2"><div>
+        <div class="qa">
+          <div>
+            <h4>What did I actually build?</h4>
+            <p>
+              A push-to-talk assistant with nothing between the board and the
+              internet. Idle, it's a Bluetooth speaker. Press the button and
+              Bluetooth pauses, WiFi comes up, audio records, goes to Gemini,
+              comes back as text, goes out to TTS, and plays — then WiFi drops
+              and Bluetooth returns. Two DC motors track the volume the whole
+              time.
+            </p>
+          </div>
+          <div>
+            <h4>The hardest problem I hit</h4>
+            <p>
+              [Tearing WiFi and Bluetooth up and down on one radio is a real
+              constraint, and so is fitting an audio buffer in ESP32 memory.
+              Whichever bit you lost days to, that's the answer.]
+            </p>
+          </div>
+          <div>
+            <h4>Why I built it</h4>
+            <p>
+              [Say it plainly. A talking fish is a good enough reason and it
+              will be remembered longer than anything else on this page.]
+            </p>
+          </div>
+          <!-- PHOTO SLOT — wiring, breadboard, the enclosure, the fish -->
+          <div class="shots">
+            <div class="shot">Photo slot</div>
+            <div class="shot">Photo slot</div>
+            <div class="shot">Photo slot</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="role-row">
+      <button class="role-head" aria-expanded="false" aria-controls="p3">
+        <span class="logo">SY</span>
+        <span class="role-title">Synthony <span class="role-co">· audio to sheet music</span></span>
+        <span class="role-stack">Python · Source separation · MusicXML</span>
+        <span class="role-dates">[2026 — now]</span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="role-panel" id="p3"><div>
+        <div class="qa">
+          <div>
+            <h4>What did I actually build?</h4>
+            <p>
+              Two pipelines behind one interface. Solo piano audio goes
+              straight to transcription. A full mix gets separated into stems
+              first, then the vocal melody becomes the right hand and a real
+              transcription drives the left. Both emit three MusicXML scores
+              at easy, medium, and hard, rendered in the browser.
+            </p>
+          </div>
+          <div>
+            <h4>The hardest problem I hit</h4>
+            <p>
+              [Difficulty tiers are the interesting question here — "easy"
+              isn't a model output, it's a decision you had to define. How did
+              you decide what to drop?]
+            </p>
+          </div>
+          <div>
+            <h4>What I'd do differently</h4>
+            <p>[Yours to answer.]</p>
+          </div>
+          <!-- PHOTO SLOT — the three score outputs side by side is the
+               strongest possible image for this project -->
+          <div class="shots">
+            <div class="shot">Photo slot</div>
+            <div class="shot">Photo slot</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <span>K. Nguyen · [City, State]</span>
+  <span>Built from scratch. Source on GitHub.</span>
+</footer>
+
+</div>
+
+<script>
+// ---- theme toggle: sun icon = light active, moon icon = dark active ------
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+
+  function label() {
+    var isLight = root.getAttribute('data-theme') === 'light';
+    btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  label();
+
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    label();
+  });
+})();
+
+// Accordion: single-open behavior. Remove the close-others loop if you
+// want multiple roles expanded at once.
+document.querySelectorAll('.role-head').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.role-head').forEach(function (o) {
+      o.setAttribute('aria-expanded', 'false');
+    });
+    btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+  });
+});
+
+// ---- concept graph -------------------------------------------------------
+// Derived from github.com/knguyen0923 by reading each repo's README.
+// Regenerate with: python3 graph_data.py knguyen0923
+// (that script reads topics + languages, so add topics first -- see notes)
+// It's also just a plain object -- editing projects/concepts/links by hand
+// below works fine if you'd rather skip the script.
+var GRAPH = {
+  projects: [
+    { id: "synthony",   label: "Synthony" },
+    { id: "equimetrics",label: "Equi-Metrics" },
+    { id: "fih",        label: "Fih" },
+    { id: "pikarag",    label: "PikaRAG" },
+    { id: "richardbit", label: "RichardBit" },
+    { id: "coolmovie",  label: "CoolMovieGamez" },
+    { id: "softeng",    label: "Soft-Eng-2026" }
+  ],
+  concepts: [
+    { id: "hobby",    label: "Built for a hobby of mine" },
+    { id: "webapp",   label: "Web frontends" },
+    { id: "python",   label: "Python" },
+    { id: "llm",      label: "LLM APIs" },
+    { id: "jsts",     label: "JavaScript / TypeScript" },
+    { id: "audio",    label: "Audio processing" },
+    { id: "models",   label: "Trained models" },
+    { id: "restapi",  label: "REST APIs" }
+  ],
+  links: [
+    ["synthony", "hobby"], ["synthony", "python"], ["synthony", "llm"],
+    ["synthony", "audio"], ["synthony", "models"], ["synthony", "restapi"],
+    ["synthony", "webapp"],
+
+    ["equimetrics", "hobby"], ["equimetrics", "python"], ["equimetrics", "models"],
+    ["equimetrics", "restapi"], ["equimetrics", "webapp"], ["equimetrics", "jsts"],
+
+    ["fih", "hobby"], ["fih", "llm"], ["fih", "audio"],
+
+    ["pikarag", "hobby"], ["pikarag", "python"], ["pikarag", "llm"],
+
+    ["richardbit", "jsts"], ["richardbit", "webapp"],
+    ["coolmovie", "jsts"], ["coolmovie", "webapp"],
+    ["softeng", "jsts"], ["softeng", "webapp"]
+  ]
+};
+
+(function () {
+  var svg = document.getElementById('graph');
+  var list = document.getElementById('threadsList');
+  var resetBtn = document.getElementById('graphReset');
+  if (!svg) return;
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 900, H = 440;
+  var PAD_X = 60, PAD_Y = 34;
+  var LABEL_GAP = 10; // px between a node's own circle and its label baseline
+
+  // deterministic starting layout: a fixed seed (not Math.random()) so the
+  // solved graph always lands in the same well-spaced arrangement instead of
+  // varying -- sometimes badly -- per page load. Chosen by sweeping seeds
+  // under these forces for the widest label/node clearance on this dataset.
+  var SEED = 1435;
+  function rand() {
+    SEED |= 0; SEED = (SEED + 0x6D2B79F5) | 0;
+    var t = Math.imul(SEED ^ (SEED >>> 15), 1 | SEED);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  // ---- build node table
+  var nodes = [], index = {};
+  function add(n, kind, colorIndex) {
+    var node = {
+      id: n.id, label: n.label, kind: kind, deg: 0, colorIndex: colorIndex,
+      x: W / 2 + (rand() - 0.5) * 260,
+      y: H / 2 + (rand() - 0.5) * 200,
+      vx: 0, vy: 0
+    };
+    index[n.id] = node;
+    nodes.push(node);
+  }
+  GRAPH.projects.forEach(function (p) { add(p, 'project'); });
+  // colorIndex maps to the gn-c0..gn-c7 palette below, by array position --
+  // so hand-editing GRAPH (reordering/adding/renaming concepts) just works.
+  GRAPH.concepts.forEach(function (c, i) { add(c, 'concept', i % 8); });
+
+  var edges = [];
+  GRAPH.links.forEach(function (l) {
+    var a = index[l[0]], b = index[l[1]];
+    if (!a || !b) return;
+    a.deg++; b.deg++;
+    edges.push({ a: a, b: b });
+  });
+
+  function radius(n) {
+    return n.kind === 'project' ? 7 : 4 + Math.min(n.deg, 6) * 2.1;
+  }
+
+  function clampToCanvas(n) {
+    n.x = Math.max(PAD_X, Math.min(W - PAD_X, n.x));
+    n.y = Math.max(PAD_Y, Math.min(H - PAD_Y, n.y));
+  }
+
+  function approxLabelHalfWidth(n) {
+    var fontSize = n.kind === 'project' ? 12 : 11;
+    return (n.label.length * fontSize * 0.53) / 2;
+  }
+
+  // ---- force layout, solved once up front rather than animated forever
+  function solve(iterations) {
+    for (var it = 0; it < iterations; it++) {
+      var cool = 1 - it / iterations;
+
+      for (var i = 0; i < nodes.length; i++) {
+        for (var j = i + 1; j < nodes.length; j++) {
+          var a = nodes[i], b = nodes[j];
+          var dx = b.x - a.x, dy = b.y - a.y;
+          var d2 = dx * dx + dy * dy || 0.01;
+          var d = Math.sqrt(d2);
+          // projects repel each other harder: they aren't directly linked,
+          // so only this (not the springs) keeps two hub projects apart
+          var k = (a.kind === 'project' && b.kind === 'project') ? 3600 * 2.4 : 3600;
+          var rep = k / d2;
+          var ux = dx / d, uy = dy / d;
+          a.vx -= ux * rep; a.vy -= uy * rep;
+          b.vx += ux * rep; b.vy += uy * rep;
+        }
+      }
+
+      edges.forEach(function (e) {
+        var dx = e.b.x - e.a.x, dy = e.b.y - e.a.y;
+        var d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        var f = (d - 128) * 0.016;
+        var ux = dx / d, uy = dy / d;
+        e.a.vx += ux * f * d * 0.05; e.a.vy += uy * f * d * 0.05;
+        e.b.vx -= ux * f * d * 0.05; e.b.vy -= uy * f * d * 0.05;
+      });
+
+      nodes.forEach(function (n) {
+        n.vx += (W / 2 - n.x) * 0.0042;
+        n.vy += (H / 2 - n.y) * 0.0058;
+        n.x += n.vx * cool * 0.5;
+        n.y += n.vy * cool * 0.5;
+        n.vx *= 0.82; n.vy *= 0.82;
+        clampToCanvas(n);
+      });
+    }
+  }
+
+  // ---- separation pass: labels aren't nodes in the sim above, so a
+  // neighboring node can still end up sitting under someone else's text.
+  // Run explicit circle-circle and label-rect-vs-circle collision fixes
+  // after the physics settles, so nothing actually touches.
+  function separate(passes) {
+    var labeled = nodes.filter(function (n) { return n.kind === 'project' || n.deg >= 2; });
+    for (var p = 0; p < passes; p++) {
+      for (var i = 0; i < nodes.length; i++) {
+        for (var j = i + 1; j < nodes.length; j++) {
+          var a = nodes[i], b = nodes[j];
+          var minD = radius(a) + radius(b) + 16;
+          var dx = b.x - a.x, dy = b.y - a.y;
+          var d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+          if (d < minD) {
+            var push = (minD - d) / 2;
+            var ux = dx / d, uy = dy / d;
+            a.x -= ux * push; a.y -= uy * push;
+            b.x += ux * push; b.y += uy * push;
+          }
+        }
+      }
+
+      labeled.forEach(function (n) {
+        var r = radius(n);
+        var fontSize = n.kind === 'project' ? 12 : 11;
+        var halfW = approxLabelHalfWidth(n) + 4;
+        var textTop = n.y - r - LABEL_GAP - fontSize;
+        var textBottom = n.y - r - LABEL_GAP;
+        nodes.forEach(function (other) {
+          if (other === n) return;
+          var orad = radius(other);
+          var nearX = Math.max(n.x - halfW, Math.min(other.x, n.x + halfW));
+          var nearY = Math.max(textTop, Math.min(other.y, textBottom));
+          var dx = other.x - nearX, dy = other.y - nearY;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if (d < orad) {
+            if (d < 0.01) { dx = 0; dy = -1; d = 0.01; }
+            var push = (orad - d) + 1;
+            var ux = dx / d, uy = dy / d;
+            other.x += ux * push; other.y += uy * push;
+          }
+        });
+      });
+
+      nodes.forEach(clampToCanvas);
+    }
+  }
+
+  solve(480);
+  separate(60);
+
+  // remember the verified layout so "Reset layout" can restore it after dragging
+  nodes.forEach(function (n) { n.x0 = n.x; n.y0 = n.y; });
+
+  // ---- render
+  function el(name, attrs) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  var gLinks = el('g', {}), gNodes = el('g', {}), gText = el('g', {});
+
+  edges.forEach(function (e) {
+    e.el = el('line', {
+      class: 'gl', x1: e.a.x, y1: e.a.y, x2: e.b.x, y2: e.b.y
+    });
+    gLinks.appendChild(e.el);
+  });
+
+  nodes.forEach(function (n) {
+    var r = radius(n);
+    var cls = 'gn gn-' + n.kind + (n.kind === 'concept' ? ' gn-c' + n.colorIndex : '');
+    n.el = el('circle', {
+      class: cls, cx: n.x, cy: n.y, r: r,
+      tabindex: '0', role: 'button',
+      'aria-label': n.label + ', ' + n.deg + (n.deg === 1 ? ' link' : ' links') + ', draggable'
+    });
+    gNodes.appendChild(n.el);
+
+    // label only the hubs and the projects, so it stays readable
+    if (n.kind === 'project' || n.deg >= 2) {
+      n.text = el('text', {
+        class: 'gt' + (n.kind === 'project' ? ' gt-project' : ''),
+        x: n.x, y: n.y - r - LABEL_GAP, 'text-anchor': 'middle'
+      });
+      n.text.textContent = n.label;
+      gText.appendChild(n.text);
+    }
+  });
+
+  svg.appendChild(gLinks);
+  svg.appendChild(gNodes);
+  svg.appendChild(gText);
+
+  // ---- focus interaction
+  function setFocus(node) {
+    var on = [];
+    if (node) {
+      on.push(node);
+      edges.forEach(function (e) {
+        if (e.a === node || e.b === node) {
+          e.el.classList.add('on');
+          on.push(e.a === node ? e.b : e.a);
+        }
+      });
+    }
+    nodes.forEach(function (n) {
+      var hit = on.indexOf(n) !== -1;
+      n.el.classList.toggle('on', hit);
+      if (n.text) n.text.classList.toggle('on', hit);
+      if (n.pillEl) n.pillEl.classList.toggle('on', n === node);
+    });
+    svg.classList.toggle('is-focused', !!node);
+  }
+
+  function clear() {
+    edges.forEach(function (e) { e.el.classList.remove('on'); });
+    setFocus(null);
+  }
+
+  // ---- redraw a single node's circle/label and the edges attached to it
+  function place(n) {
+    n.el.setAttribute('cx', n.x);
+    n.el.setAttribute('cy', n.y);
+    if (n.text) {
+      n.text.setAttribute('x', n.x);
+      n.text.setAttribute('y', n.y - radius(n) - LABEL_GAP);
+    }
+  }
+  function placeEdges(n) {
+    edges.forEach(function (e) {
+      if (e.a === n) { e.el.setAttribute('x1', n.x); e.el.setAttribute('y1', n.y); }
+      if (e.b === n) { e.el.setAttribute('x2', n.x); e.el.setAttribute('y2', n.y); }
+    });
+  }
+
+  // ---- drag: pin the grabbed node to the pointer; everything else stays
+  // put (a full live re-simulation while dragging isn't worth the added
+  // complexity here, but the edges do visibly follow, which is the point)
+  var svgPt = svg.createSVGPoint();
+  function toSvgPoint(evt) {
+    svgPt.x = evt.clientX; svgPt.y = evt.clientY;
+    return svgPt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
+  var dragMoved = false;
+
+  nodes.forEach(function (n) {
+    var dragging = false, start = null;
+
+    n.el.addEventListener('pointerdown', function (evt) {
+      dragging = true;
+      dragMoved = false;
+      start = toSvgPoint(evt);
+      n.el.setPointerCapture(evt.pointerId);
+      clear();
+      setFocus(n);
+    });
+
+    n.el.addEventListener('pointermove', function (evt) {
+      if (!dragging) return;
+      var pt = toSvgPoint(evt);
+      if (!dragMoved && Math.hypot(pt.x - start.x, pt.y - start.y) > 3) dragMoved = true;
+      n.x = pt.x; n.y = pt.y;
+      clampToCanvas(n);
+      place(n);
+      placeEdges(n);
+    });
+
+    function endDrag(evt) {
+      if (!dragging) return;
+      dragging = false;
+      n.el.releasePointerCapture(evt.pointerId);
+    }
+    n.el.addEventListener('pointerup', endDrag);
+    n.el.addEventListener('pointercancel', endDrag);
+
+    n.el.addEventListener('mouseenter', function () { if (!dragging) { clear(); setFocus(n); } });
+    n.el.addEventListener('focus', function () { clear(); setFocus(n); });
+    n.el.addEventListener('click', function () {
+      if (dragMoved) { dragMoved = false; return; } // a drag, not a click -- don't re-toggle focus
+      clear(); setFocus(n);
+    });
+  });
+  svg.addEventListener('mouseleave', clear);
+  svg.addEventListener('blur', clear, true);
+
+  // ---- reset layout: animate back to the verified solved positions
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var resetRaf = null;
+  function resetLayout() {
+    if (resetRaf) cancelAnimationFrame(resetRaf);
+    clear();
+    var from = nodes.map(function (n) { return { x: n.x, y: n.y }; });
+    if (reduceMotion) {
+      nodes.forEach(function (n) { n.x = n.x0; n.y = n.y0; place(n); });
+      edges.forEach(function (e) {
+        e.el.setAttribute('x1', e.a.x); e.el.setAttribute('y1', e.a.y);
+        e.el.setAttribute('x2', e.b.x); e.el.setAttribute('y2', e.b.y);
+      });
+      return;
+    }
+    var start = null, DUR = 420;
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function frame(ts) {
+      if (start === null) start = ts;
+      var t = Math.min(1, (ts - start) / DUR);
+      var k = ease(t);
+      nodes.forEach(function (n, i) {
+        n.x = from[i].x + (n.x0 - from[i].x) * k;
+        n.y = from[i].y + (n.y0 - from[i].y) * k;
+        place(n);
+      });
+      edges.forEach(function (e) {
+        e.el.setAttribute('x1', e.a.x); e.el.setAttribute('y1', e.a.y);
+        e.el.setAttribute('x2', e.b.x); e.el.setAttribute('y2', e.b.y);
+      });
+      if (t < 1) resetRaf = requestAnimationFrame(frame);
+      else resetRaf = null;
+    }
+    resetRaf = requestAnimationFrame(frame);
+  }
+  if (resetBtn) resetBtn.addEventListener('click', resetLayout);
+
+  // ---- text summary, doubles as the accessible fallback -- and each pill
+  // is clickable, mirroring the matching node's highlight in the graph above
+  if (list) {
+    nodes.filter(function (n) { return n.kind === 'concept' && n.deg > 1; })
+      .sort(function (a, b) { return b.deg - a.deg; })
+      .forEach(function (n) {
+        var li = document.createElement('li');
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'thread-pill';
+        btn.innerHTML = '<b>' + n.label + '</b> · ' + n.deg + ' projects';
+        btn.addEventListener('click', function () {
+          if (svg.classList.contains('is-focused') && n.el.classList.contains('on') && n.pillEl.classList.contains('on')) {
+            clear();
+          } else {
+            clear();
+            setFocus(n);
+          }
+        });
+        n.pillEl = btn;
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+  }
+})();
+
+// Pause offscreen videos so a page full of loops doesn't cook a laptop.
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { v.play().catch(function () {}); }
+      else { v.pause(); }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('video[loop]').forEach(function (v) { io.observe(v); });
+}
+</script>
+</body>
+</html>
