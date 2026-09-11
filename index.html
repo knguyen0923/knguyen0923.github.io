@@ -1168,14 +1168,14 @@ var GRAPH = {
 
   var NS = 'http://www.w3.org/2000/svg';
   var W = 900, H = 440;
-  var PAD_X = 60, PAD_Y = 34;
   var LABEL_GAP = 10; // px between a node's own circle and its label baseline
+  var EDGE_MARGIN = 14; // min breathing room past a node/label's own footprint
 
   // deterministic starting layout: a fixed seed (not Math.random()) so the
   // solved graph always lands in the same well-spaced arrangement instead of
   // varying -- sometimes badly -- per page load. Chosen by sweeping seeds
   // under these forces for the widest label/node clearance on this dataset.
-  var SEED = 1435;
+  var SEED = 26974;
   function rand() {
     SEED |= 0; SEED = (SEED + 0x6D2B79F5) | 0;
     var t = Math.imul(SEED ^ (SEED >>> 15), 1 | SEED);
@@ -1212,14 +1212,30 @@ var GRAPH = {
     return n.kind === 'project' ? 7 : 4 + Math.min(n.deg, 6) * 2.1;
   }
 
-  function clampToCanvas(n) {
-    n.x = Math.max(PAD_X, Math.min(W - PAD_X, n.x));
-    n.y = Math.max(PAD_Y, Math.min(H - PAD_Y, n.y));
-  }
-
   function approxLabelHalfWidth(n) {
     var fontSize = n.kind === 'project' ? 12 : 11;
     return (n.label.length * fontSize * 0.53) / 2;
+  }
+
+  // margins account for the label's actual footprint (width above the node,
+  // height above it), not just the circle -- otherwise a long label near an
+  // edge clips past the SVG boundary instead of just the small circle doing so
+  function marginsFor(n) {
+    var r = radius(n);
+    var hasLabel = n.kind === 'project' || n.deg >= 2;
+    var fontSize = n.kind === 'project' ? 12 : 11;
+    var side = EDGE_MARGIN + (hasLabel ? approxLabelHalfWidth(n) : r);
+    return {
+      left: side, right: side,
+      top: EDGE_MARGIN + (hasLabel ? (r + LABEL_GAP + fontSize) : r),
+      bottom: EDGE_MARGIN + r
+    };
+  }
+
+  function clampToCanvas(n) {
+    var b = marginsFor(n);
+    n.x = Math.max(b.left, Math.min(W - b.right, n.x));
+    n.y = Math.max(b.top, Math.min(H - b.bottom, n.y));
   }
 
   // ---- force layout, solved once up front rather than animated forever

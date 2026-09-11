@@ -38,7 +38,7 @@ the longer version  expandable AMA rows
 
 - **Theme toggle**: a sun/moon icon button inline above the hero bento. An inline script in `<head>` sets `data-theme` on `<html>` before first paint (from `localStorage`, falling back to `prefers-color-scheme`) to avoid a flash of the wrong theme; a click handler in the main script flips it and persists the choice. The concept graph and media placeholders hardcode their own dark background independent of the CSS theme variables, so they don't need theme-aware treatment.
 - **Concept graph**: bipartite by construction — nodes are projects and concepts, edges mean a project actually uses that concept. It is *not* auto-synced with GitHub; `graph_data.py` fetches live repo topics/languages and prints a `GRAPH` object that must be manually pasted into `index.html`. The graph is only as good as the GitHub repos' topics — repos without topics fall back to a language breakdown.
-  - The force layout uses a **fixed PRNG seed** (`SEED = 1435` in the script), not `Math.random()` — that seed was chosen by sweeping thousands of candidates for the widest node/label clearance on this exact dataset (see the `separate()` collision pass right after `solve()`). If you significantly change `GRAPH` (add many nodes, much longer labels), re-run a seed sweep rather than assuming 1435 still holds; a couple of new nodes is fine as-is.
+  - The force layout uses a **fixed PRNG seed** (`SEED = 26974` in the script), not `Math.random()` — that seed was chosen by sweeping tens of thousands of candidates for the widest node/label clearance on this exact dataset, scored by the *weakest* of: distance from the SVG edge, closest node-to-node gap, and closest label-to-other-node-circle gap (see `marginsFor()` and the `separate()` collision pass right after `solve()`). If you significantly change `GRAPH` (add many nodes, much longer labels), re-run a seed sweep rather than assuming 26974 still holds; a couple of new nodes is fine as-is.
   - Concept nodes are colored by **position** in `GRAPH.concepts` (`.gn-c0`…`.gn-c7`, an 8-hue categorical palette validated against the tile's `#1E2B24` background), not by id — reordering/renaming concepts just works, adding a 9th wraps back to `.gn-c0`. Projects stay hardcoded off-white (`#E6EFE4`) so they read as a distinct category from concepts.
   - Nodes are **draggable** (pointer events, no re-simulation of the rest of the graph while dragging — only the dragged node and its own edges/label move live) and there's a **Reset layout** button that eases every node back to the solved `x0`/`y0` positions captured right after `solve()`+`separate()`.
 - **AMA rows**: an accordion, single-open by default (multi-open is a one-line change noted in the script). Collapsed state shows logo/title/stack/dates on one line; expanded reveals Q&A and photos.
@@ -65,3 +65,19 @@ When making visual/design changes to `index.html`, use the `frontend-design` ski
 ## Deploying
 
 The repo must be named exactly `knguyen0923.github.io` for GitHub Pages to serve it at the domain root — any other name puts the site under a subpath and breaks relative paths like `clips/fih.mp4`. `index.html` must live at the repo root, not in a subfolder.
+
+## Remaining work
+
+Everything technical (theme toggle, interactive concept graph, favicon, OG/Twitter tags, meta description, skip link, resume link) is done. What's left is content only the site's owner can supply — search `index.html` for `[brackets]`/`REPLACE` to find every spot:
+
+- [ ] Name, location, and the "open to" line in `.identity`/`.meta`
+- [ ] "Currently reading" and "currently learning" in the Currently tile
+- [ ] Real email address (currently `mailto:you@example.com`) and LinkedIn URL
+- [ ] The Equi-Metrics benchmark number (search `ADD:`) — highest-leverage single edit per the README
+- [ ] Real dates on all 3 AMA rows (Equi-Metrics, Fih, Synthony)
+- [ ] The "what I'd do differently" answer for Synthony
+- [ ] 4 video clips (search `VIDEO SLOT`) and the photo slots (search `PHOTO SLOT`)
+- [ ] GitHub topics on each repo, then regenerate the concept graph: `python3 graph_data.py knguyen0923` (see README > Build checklist for suggested topics per repo)
+- [ ] `og:url` meta tag — update once a final domain is chosen (currently defaults to `https://knguyen0923.github.io/`)
+- [ ] `og:image` — currently commented out; add a real 1200×630 screenshot and uncomment the tag + switch `twitter:card` to `summary_large_image`
+- [ ] Repo hygiene noted in the README (PikaRAG/RichardBit READMEs, dropping `coolmovie`/`softeng` from the graph)
