@@ -3,19 +3,48 @@
   ============================================================
   BENTO PORTFOLIO STARTER
   ============================================================
-  Replace-me checklist:
-    1. Name, role, location            → .identity block
-    2. Everything else in [brackets]   → search "[" and "REPLACE"
-    3. The one real number             → search "ADD:"
-    4. Video clips                     → search "VIDEO SLOT" (4 places)
-    5. Company logos                   → search "LOGO SLOT"
-    6. Photos                          → search "PHOTO SLOT"
-    7. Projects                        → <section id="work">
-    8. AMA answers                     → <section id="experience">
-    9. Resume                          → already wired to Kenneth_Nguyen_Resume.pdf
+  Search "EDIT-" to jump through every remaining placeholder in
+  document order — EDIT-01 first, EDIT-29 last. Each one is tagged
+  right where it lives, so one search + repeat-find walks the whole
+  file top to bottom instead of guessing which "[" or "REPLACE" is
+  next.
+
+    EDIT-01  og:url meta tag (once deployed)
+    EDIT-02  og:image meta tag (needs a real 1200x630 screenshot)
+    EDIT-03  Name (.identity h1)
+    EDIT-04  Location (.identity .meta)
+    EDIT-05  "Open to" line
+    EDIT-06  Identity photo
+    EDIT-07  Hero video (slot 1 of 4)
+    EDIT-08  Currently reading
+    EDIT-09  Currently learning
+    EDIT-10  Email address
+    EDIT-11  LinkedIn URL
+    EDIT-12  Equi-Metrics video (slot 2 of 4)
+    EDIT-13  Equi-Metrics benchmark number
+    EDIT-14  Fih video (slot 3 of 4)
+    EDIT-15  Synthony video (slot 4 of 4)
+    EDIT-16  Equi-Metrics AMA dates
+    EDIT-17  Equi-Metrics AMA: hardest problem
+    EDIT-18  Equi-Metrics AMA: what I'd do differently
+    EDIT-19  Equi-Metrics AMA: why I built it
+    EDIT-20  Equi-Metrics photos (2)
+    EDIT-21  Fih AMA dates
+    EDIT-22  Fih AMA: hardest problem
+    EDIT-23  Fih AMA: why I built it
+    EDIT-24  Fih photos (3)
+    EDIT-25  Synthony AMA dates
+    EDIT-26  Synthony AMA: hardest problem
+    EDIT-27  Synthony AMA: what I'd do differently
+    EDIT-28  Synthony photos (2)
+    EDIT-29  Footer location
+
+  Also worth knowing:
+    - Resume                           → already wired to Kenneth_Nguyen_Resume.pdf
                                           at the repo root; swap the file or update
                                           the href in .contact .links if it's renamed
-    10. og:url                         → update once deployed, see REPLACE near <head>
+    - Projects                         → <section id="work">
+    - AMA answers                      → <section id="experience">
 
   Video guidance:
     - Encode to MP4 (h264) + WebM, muted, ~10-20s, under 2MB.
@@ -43,13 +72,13 @@
 <title>K. Nguyen — Software Engineer</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzYzRDQ3MSIvPjx0ZXh0IHg9IjE2IiB5PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMjMzMzI5Ij5LPC90ZXh0Pjwvc3ZnPg==">
 <meta name="description" content="Machine learning engineer portfolio — models, the APIs under them, and the interfaces on top. Featuring Equi-Metrics, Synthony, and Fih.">
-<!-- REPLACE: og:url once deployed (see README > Deploying for the exact domain) -->
+<!-- EDIT-01: og:url once deployed (see README > Deploying for the exact domain) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="K. Nguyen">
 <meta property="og:url" content="https://knguyen0923.github.io/">
 <meta property="og:title" content="K. Nguyen — Software Engineer">
 <meta property="og:description" content="Machine learning engineer portfolio — models, the APIs under them, and the interfaces on top. Featuring Equi-Metrics, Synthony, and Fih.">
-<!-- REPLACE: once you have a real screenshot (1200x630), add it and uncomment:
+<!-- EDIT-02: once you have a real screenshot (1200x630), add it and uncomment:
 <meta property="og:image" content="https://knguyen0923.github.io/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 -->
@@ -718,7 +747,7 @@ footer{
 
   <section class="tile identity s4 r2">
     <div>
-      <!-- REPLACE: your name as you want it read -->
+      <!-- EDIT-03: your name as you want it read -->
       <h1>K.<br>Nguyen</h1>
       <p class="role">
         I build machine learning into things people actually use — <em>the
@@ -728,23 +757,23 @@ footer{
       </p>
     </div>
     <div class="meta">
-      <!-- REPLACE: location -->
+      <!-- EDIT-04: location -->
       <span>[City, State]</span>
       <span>Python · C++ · TypeScript</span>
-      <!-- REPLACE: what you're actually looking for -->
+      <!-- EDIT-05: what you're actually looking for -->
       <span><b>Open to</b> new-grad ML and backend roles</span>
     </div>
   </section>
 
   <section class="tile tile--flush s2 r2">
-    <!-- PHOTO SLOT — a real photo of you or your desk reads warmer than an avatar -->
+    <!-- EDIT-06: PHOTO SLOT — a real photo of you or your desk reads warmer than an avatar -->
     <div class="media media--tall">
       <span class="media-note">Photo slot</span>
     </div>
   </section>
 
   <section class="tile tile--flush s3">
-    <!-- VIDEO SLOT 1 — above the fold, so preload it -->
+    <!-- EDIT-07: VIDEO SLOT 1 — above the fold, so preload it -->
     <div class="media media--wide">
       <!--
       <video poster="clips/reel-poster.jpg" autoplay muted loop playsinline>
@@ -760,8 +789,9 @@ footer{
     <h2>Currently</h2>
     <ul class="now-list">
       <li><span>Building</span> Synthony — audio to playable sheet music</li>
-      <!-- REPLACE: these two are yours to fill -->
+      <!-- EDIT-08: reading -->
       <li><span>Reading</span> [book]</li>
+      <!-- EDIT-09: learning -->
       <li><span>Learning</span> [topic]</li>
     </ul>
   </section>
@@ -769,10 +799,10 @@ footer{
   <section class="tile tile--ink contact s6">
     <p>Looking for a team where I can own a model and the service around it.</p>
     <div class="links">
-      <!-- REPLACE: email -->
+      <!-- EDIT-10: email -->
       <a class="links--primary" href="mailto:you@example.com">Email me</a>
       <a href="https://github.com/knguyen0923">GitHub</a>
-      <!-- REPLACE: linkedin -->
+      <!-- EDIT-11: linkedin -->
       <a href="https://linkedin.com/in/">LinkedIn</a>
       <a href="Kenneth_Nguyen_Resume.pdf">Resume</a>
     </div>
@@ -809,7 +839,7 @@ footer{
   <div class="bento">
 
     <article class="tile proj proj--hero s6">
-      <!-- VIDEO SLOT — screen-record picking a race and running the model -->
+      <!-- EDIT-12: VIDEO SLOT — screen-record picking a race and running the model -->
       <div class="media">
         <!--
         <video poster="clips/equi-poster.jpg" preload="none" muted loop playsinline controls>
@@ -829,7 +859,7 @@ footer{
           Elo ratings plus sire, damsire, and dam features trained across
           XGBRanker, CatBoost, LightGBM, and a tuned neural net. XGBRanker
           serves live inference.
-          <!-- ADD: the number. Ranking accuracy, NDCG, top-3 hit rate,
+          <!-- EDIT-13: ADD the number. Ranking accuracy, NDCG, top-3 hit rate,
                whatever you measured. This line is where a recruiter decides
                whether to keep reading. -->
         </p>
@@ -849,7 +879,7 @@ footer{
     </article>
 
     <article class="tile proj s3">
-      <!-- VIDEO SLOT — this is the one. Film the fish talking back.
+      <!-- EDIT-14: VIDEO SLOT — this is the one. Film the fish talking back.
            Physical hardware beats a screen recording every time. -->
       <div class="media media--wide">
         <span class="media-note">Video slot — the fish, talking</span>
@@ -875,7 +905,7 @@ footer{
     </article>
 
     <article class="tile proj s3">
-      <!-- VIDEO SLOT — audio in, three scores rendering out -->
+      <!-- EDIT-15: VIDEO SLOT — audio in, three scores rendering out -->
       <div class="media media--wide">
         <span class="media-note">Video slot — transcription run</span>
       </div>
@@ -933,7 +963,7 @@ footer{
         <span class="logo">EM</span>
         <span class="role-title">Equi-Metrics <span class="role-co">· capstone, then shipped</span></span>
         <span class="role-stack">Python · XGBoost · FastAPI · React</span>
-        <!-- REPLACE: real dates -->
+        <!-- EDIT-16: real dates -->
         <span class="role-dates">[2025 — 2026]</span>
         <span class="chev" aria-hidden="true"></span>
       </button>
@@ -952,6 +982,7 @@ footer{
           </div>
           <div>
             <h4>The hardest problem I hit</h4>
+            <!-- EDIT-17 -->
             <p>
               [The honest one. Ranking problems have a specific trap —
               leakage from future races, or a metric that looks great and
@@ -961,6 +992,7 @@ footer{
           </div>
           <div>
             <h4>What I'd do differently</h4>
+            <!-- EDIT-18 -->
             <p>
               [Something real. You benchmarked four models — if you'd pick a
               different starting point now, or structure the features
@@ -969,13 +1001,14 @@ footer{
           </div>
           <div>
             <h4>Why I built it</h4>
+            <!-- EDIT-19 -->
             <p>
               [Why horse racing specifically? The personal reason is worth
               more here than a technical one — it's the thing no other
               candidate's portfolio has.]
             </p>
           </div>
-          <!-- PHOTO SLOT — model comparison plots, feature importance charts,
+          <!-- EDIT-20: PHOTO SLOT — model comparison plots, feature importance charts,
                a screenshot of the deployed app -->
           <div class="shots">
             <div class="shot">Photo slot</div>
@@ -990,6 +1023,7 @@ footer{
         <span class="logo">FH</span>
         <span class="role-title">Fih <span class="role-co">· ESP32 voice assistant</span></span>
         <span class="role-stack">C++ · ESP32 · Gemini · Bluetooth</span>
+        <!-- EDIT-21: real dates -->
         <span class="role-dates">[2026]</span>
         <span class="chev" aria-hidden="true"></span>
       </button>
@@ -1008,6 +1042,7 @@ footer{
           </div>
           <div>
             <h4>The hardest problem I hit</h4>
+            <!-- EDIT-22 -->
             <p>
               [Tearing WiFi and Bluetooth up and down on one radio is a real
               constraint, and so is fitting an audio buffer in ESP32 memory.
@@ -1016,12 +1051,13 @@ footer{
           </div>
           <div>
             <h4>Why I built it</h4>
+            <!-- EDIT-23 -->
             <p>
               [Say it plainly. A talking fish is a good enough reason and it
               will be remembered longer than anything else on this page.]
             </p>
           </div>
-          <!-- PHOTO SLOT — wiring, breadboard, the enclosure, the fish -->
+          <!-- EDIT-24: PHOTO SLOT — wiring, breadboard, the enclosure, the fish -->
           <div class="shots">
             <div class="shot">Photo slot</div>
             <div class="shot">Photo slot</div>
@@ -1036,6 +1072,7 @@ footer{
         <span class="logo">SY</span>
         <span class="role-title">Synthony <span class="role-co">· audio to sheet music</span></span>
         <span class="role-stack">Python · Source separation · MusicXML</span>
+        <!-- EDIT-25: real dates -->
         <span class="role-dates">[2026 — now]</span>
         <span class="chev" aria-hidden="true"></span>
       </button>
@@ -1053,6 +1090,7 @@ footer{
           </div>
           <div>
             <h4>The hardest problem I hit</h4>
+            <!-- EDIT-26 -->
             <p>
               [Difficulty tiers are the interesting question here — "easy"
               isn't a model output, it's a decision you had to define. How did
@@ -1061,9 +1099,10 @@ footer{
           </div>
           <div>
             <h4>What I'd do differently</h4>
+            <!-- EDIT-27 -->
             <p>[Yours to answer.]</p>
           </div>
-          <!-- PHOTO SLOT — the three score outputs side by side is the
+          <!-- EDIT-28: PHOTO SLOT — the three score outputs side by side is the
                strongest possible image for this project -->
           <div class="shots">
             <div class="shot">Photo slot</div>
@@ -1077,6 +1116,7 @@ footer{
 </section>
 
 <footer>
+  <!-- EDIT-29: footer location -->
   <span>K. Nguyen · [City, State]</span>
   <span>Built from scratch. Source on GitHub.</span>
 </footer>
