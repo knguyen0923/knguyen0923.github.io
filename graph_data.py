@@ -3,6 +3,7 @@
 Build the concept graph from your real GitHub repos.
 
     python3 graph_data.py yourusername
+    python3 graph_data.py --local ~/VSC
 
 Prints a JavaScript GRAPH object. Paste it over the placeholder GRAPH
 in index.html.
@@ -43,6 +44,66 @@ LANG_SHARE = 0.12
 # Concepts appearing in fewer than this many repos are dropped, since a
 # node with one edge tells the viewer nothing about what recurs.
 MIN_DEGREE = 2
+
+
+# --local mode: every project folder under the given directory, except these.
+# Concepts there are hand-curated (the GitHub-derived ones are too syntactic),
+# so each project's concept ids live in LOCAL_CONCEPTS below.
+LOCAL_EXCLUDE = {"synap-devsite", "www-synap", "RichardBit"}
+
+LOCAL_LABELS = {
+    "hobby": "Built for a hobby of mine", "webapp": "Web frontends",
+    "python": "Python", "llm": "LLMs & tool calling", "jsts": "JavaScript / TypeScript",
+    "audio": "Audio processing", "models": "Trained & fine-tuned models",
+    "restapi": "REST APIs", "ragsearch": "RAG & vector search",
+    "evalstats": "Evaluation & statistics", "rl": "Reinforcement learning",
+    "cv": "Computer vision", "rank": "Gradient-boosted ranking",
+}
+
+# folder name -> (label, concept ids). A folder not listed here is skipped
+# with a warning, so a new project can't silently land with no links.
+LOCAL_CONCEPTS = {
+    "Synthony":    ("Synthony", ["hobby", "python", "audio", "models", "evalstats", "restapi", "webapp"]),
+    "Equi-Metrics": ("Equi-Metrics", ["hobby", "python", "models", "rank", "evalstats", "restapi", "webapp", "jsts"]),
+    "Fih":         ("Fih", ["hobby", "llm", "audio"]),
+    "PikaRAG":     ("PikaRAG", ["hobby", "python", "llm", "models", "ragsearch", "evalstats"]),
+    "SnackShot":   ("SnackShot", ["python", "restapi", "cv", "models"]),
+    "xp-agents":   ("XP", ["python", "models", "rl", "evalstats"]),
+    "Portfolio":   ("Portfolio", ["jsts", "webapp"]),
+}
+
+
+# Projects with no folder under the scanned directory (GitHub-only repos).
+LOCAL_EXTRA = {
+    "CoolMovieGamez": ("CoolMovieGamez", ["jsts", "webapp"]),
+}
+
+
+def build_local(root):
+    root = os.path.expanduser(root)
+    projects, links, used = [], [], set()
+    for name in sorted(os.listdir(root)):
+        if name in LOCAL_EXCLUDE or name.startswith("."):
+            continue
+        if not os.path.isdir(os.path.join(root, name)):
+            continue
+        if name not in LOCAL_CONCEPTS:
+            print(f"// skipping {name}: add it to LOCAL_CONCEPTS", file=sys.stderr)
+            continue
+        label, cids = LOCAL_CONCEPTS[name]
+        pid = slug(name)
+        projects.append({"id": pid, "label": label})
+        for cid in cids:
+            links.append([pid, cid])
+            used.add(cid)
+    for name, (label, cids) in LOCAL_EXTRA.items():
+        pid = slug(name)
+        projects.append({"id": pid, "label": label})
+        for cid in cids:
+            links.append([pid, cid])
+            used.add(cid)
+    concepts = [{"id": c, "label": LOCAL_LABELS[c]} for c in LOCAL_LABELS if c in used]
+    return {"projects": projects, "concepts": concepts, "links": links}
 
 
 def get(url):
@@ -148,5 +209,8 @@ def emit(graph):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        sys.exit("usage: python3 graph_data.py yourusername")
-    emit(build(sys.argv[1]))
+        sys.exit("usage: python3 graph_data.py yourusername | --local DIR")
+    if sys.argv[1] == "--local":
+        emit(build_local(sys.argv[2] if len(sys.argv) > 2 else "~/VSC"))
+    else:
+        emit(build(sys.argv[1]))

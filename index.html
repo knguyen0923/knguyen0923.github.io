@@ -814,11 +814,11 @@ footer{
 <section id="threads">
   <div class="band">
     <h2>What keeps showing up</h2>
-    <p>Seven public repos, linked to the ideas underneath them.</p>
+    <p>Eight projects, linked to the ideas underneath them.</p>
   </div>
 
   <div class="tile graph-tile">
-    <svg id="graph" viewBox="0 0 900 440" role="img"
+    <svg id="graph" viewBox="0 0 1100 800" role="img"
          aria-label="A network graph linking each project to the concepts it uses. Concepts shared by several projects appear as larger nodes. Drag a node to move it.">
     </svg>
     <div class="graph-bar">
@@ -1158,45 +1158,244 @@ document.querySelectorAll('.role-head').forEach(function (btn) {
 
 // ---- concept graph -------------------------------------------------------
 // Derived from github.com/knguyen0923 by reading each repo's README.
-// Regenerate with: python3 graph_data.py knguyen0923
-// (that script reads topics + languages, so add topics first -- see notes)
+// Regenerate with: python3 graph_data.py --local ~/VSC
+// (or python3 graph_data.py knguyen0923 to derive from GitHub topics + languages)
 // It's also just a plain object -- editing projects/concepts/links by hand
 // below works fine if you'd rather skip the script.
 var GRAPH = {
-  projects: [
-    { id: "synthony",   label: "Synthony" },
-    { id: "equimetrics",label: "Equi-Metrics" },
-    { id: "fih",        label: "Fih" },
-    { id: "pikarag",    label: "PikaRAG" },
-    { id: "richardbit", label: "RichardBit" },
-    { id: "coolmovie",  label: "CoolMovieGamez" },
-    { id: "softeng",    label: "Soft-Eng-2026" }
+  "projects": [
+    {
+      "id": "equimetrics",
+      "label": "Equi-Metrics"
+    },
+    {
+      "id": "fih",
+      "label": "Fih"
+    },
+    {
+      "id": "pikarag",
+      "label": "PikaRAG"
+    },
+    {
+      "id": "portfolio",
+      "label": "Portfolio"
+    },
+    {
+      "id": "snackshot",
+      "label": "SnackShot"
+    },
+    {
+      "id": "synthony",
+      "label": "Synthony"
+    },
+    {
+      "id": "xpagents",
+      "label": "XP"
+    },
+    {
+      "id": "coolmoviegamez",
+      "label": "CoolMovieGamez"
+    }
   ],
-  concepts: [
-    { id: "hobby",    label: "Built for a hobby of mine" },
-    { id: "webapp",   label: "Web frontends" },
-    { id: "python",   label: "Python" },
-    { id: "llm",      label: "LLM APIs" },
-    { id: "jsts",     label: "JavaScript / TypeScript" },
-    { id: "audio",    label: "Audio processing" },
-    { id: "models",   label: "Trained models" },
-    { id: "restapi",  label: "REST APIs" }
+  "concepts": [
+    {
+      "id": "hobby",
+      "label": "Built for a hobby of mine"
+    },
+    {
+      "id": "webapp",
+      "label": "Web frontends"
+    },
+    {
+      "id": "python",
+      "label": "Python"
+    },
+    {
+      "id": "llm",
+      "label": "LLMs & tool calling"
+    },
+    {
+      "id": "jsts",
+      "label": "JavaScript / TypeScript"
+    },
+    {
+      "id": "audio",
+      "label": "Audio processing"
+    },
+    {
+      "id": "models",
+      "label": "Trained & fine-tuned models"
+    },
+    {
+      "id": "restapi",
+      "label": "REST APIs"
+    },
+    {
+      "id": "ragsearch",
+      "label": "RAG & vector search"
+    },
+    {
+      "id": "evalstats",
+      "label": "Evaluation & statistics"
+    },
+    {
+      "id": "rl",
+      "label": "Reinforcement learning"
+    },
+    {
+      "id": "cv",
+      "label": "Computer vision"
+    },
+    {
+      "id": "rank",
+      "label": "Gradient-boosted ranking"
+    }
   ],
-  links: [
-    ["synthony", "hobby"], ["synthony", "python"], ["synthony", "llm"],
-    ["synthony", "audio"], ["synthony", "models"], ["synthony", "restapi"],
-    ["synthony", "webapp"],
-
-    ["equimetrics", "hobby"], ["equimetrics", "python"], ["equimetrics", "models"],
-    ["equimetrics", "restapi"], ["equimetrics", "webapp"], ["equimetrics", "jsts"],
-
-    ["fih", "hobby"], ["fih", "llm"], ["fih", "audio"],
-
-    ["pikarag", "hobby"], ["pikarag", "python"], ["pikarag", "llm"],
-
-    ["richardbit", "jsts"], ["richardbit", "webapp"],
-    ["coolmovie", "jsts"], ["coolmovie", "webapp"],
-    ["softeng", "jsts"], ["softeng", "webapp"]
+  "links": [
+    [
+      "equimetrics",
+      "hobby"
+    ],
+    [
+      "equimetrics",
+      "python"
+    ],
+    [
+      "equimetrics",
+      "models"
+    ],
+    [
+      "equimetrics",
+      "rank"
+    ],
+    [
+      "equimetrics",
+      "evalstats"
+    ],
+    [
+      "equimetrics",
+      "restapi"
+    ],
+    [
+      "equimetrics",
+      "webapp"
+    ],
+    [
+      "equimetrics",
+      "jsts"
+    ],
+    [
+      "fih",
+      "hobby"
+    ],
+    [
+      "fih",
+      "llm"
+    ],
+    [
+      "fih",
+      "audio"
+    ],
+    [
+      "pikarag",
+      "hobby"
+    ],
+    [
+      "pikarag",
+      "python"
+    ],
+    [
+      "pikarag",
+      "llm"
+    ],
+    [
+      "pikarag",
+      "models"
+    ],
+    [
+      "pikarag",
+      "ragsearch"
+    ],
+    [
+      "pikarag",
+      "evalstats"
+    ],
+    [
+      "portfolio",
+      "jsts"
+    ],
+    [
+      "portfolio",
+      "webapp"
+    ],
+    [
+      "snackshot",
+      "python"
+    ],
+    [
+      "snackshot",
+      "restapi"
+    ],
+    [
+      "snackshot",
+      "cv"
+    ],
+    [
+      "snackshot",
+      "models"
+    ],
+    [
+      "synthony",
+      "hobby"
+    ],
+    [
+      "synthony",
+      "python"
+    ],
+    [
+      "synthony",
+      "audio"
+    ],
+    [
+      "synthony",
+      "models"
+    ],
+    [
+      "synthony",
+      "evalstats"
+    ],
+    [
+      "synthony",
+      "restapi"
+    ],
+    [
+      "synthony",
+      "webapp"
+    ],
+    [
+      "xpagents",
+      "python"
+    ],
+    [
+      "xpagents",
+      "models"
+    ],
+    [
+      "xpagents",
+      "rl"
+    ],
+    [
+      "xpagents",
+      "evalstats"
+    ],
+    [
+      "coolmoviegamez",
+      "jsts"
+    ],
+    [
+      "coolmoviegamez",
+      "webapp"
+    ]
   ]
 };
 
@@ -1207,7 +1406,7 @@ var GRAPH = {
   if (!svg) return;
 
   var NS = 'http://www.w3.org/2000/svg';
-  var W = 900, H = 440;
+  var W = 1100, H = 800;
   var LABEL_GAP = 10; // px between a node's own circle and its label baseline
   var EDGE_MARGIN = 14; // min breathing room past a node/label's own footprint
 
@@ -1228,8 +1427,8 @@ var GRAPH = {
   function add(n, kind, colorIndex) {
     var node = {
       id: n.id, label: n.label, kind: kind, deg: 0, colorIndex: colorIndex,
-      x: W / 2 + (rand() - 0.5) * 260,
-      y: H / 2 + (rand() - 0.5) * 200,
+      x: W / 2 + (rand() - 0.5) * 800,
+      y: H / 2 + (rand() - 0.5) * 600,
       vx: 0, vy: 0
     };
     index[n.id] = node;
@@ -1262,7 +1461,7 @@ var GRAPH = {
   // edge clips past the SVG boundary instead of just the small circle doing so
   function marginsFor(n) {
     var r = radius(n);
-    var hasLabel = n.kind === 'project' || n.deg >= 2;
+    var hasLabel = true; // every node is named
     var fontSize = n.kind === 'project' ? 12 : 11;
     var side = EDGE_MARGIN + (hasLabel ? approxLabelHalfWidth(n) : r);
     return {
@@ -1291,7 +1490,7 @@ var GRAPH = {
           var d = Math.sqrt(d2);
           // projects repel each other harder: they aren't directly linked,
           // so only this (not the springs) keeps two hub projects apart
-          var k = (a.kind === 'project' && b.kind === 'project') ? 3600 * 2.4 : 3600;
+          var k = (a.kind === 'project' && b.kind === 'project') ? 26000 * 2.4 : 26000;
           var rep = k / d2;
           var ux = dx / d, uy = dy / d;
           a.vx -= ux * rep; a.vy -= uy * rep;
@@ -1302,15 +1501,15 @@ var GRAPH = {
       edges.forEach(function (e) {
         var dx = e.b.x - e.a.x, dy = e.b.y - e.a.y;
         var d = Math.sqrt(dx * dx + dy * dy) || 0.01;
-        var f = (d - 128) * 0.016;
+        var f = (d - 230) * 0.012;
         var ux = dx / d, uy = dy / d;
         e.a.vx += ux * f * d * 0.05; e.a.vy += uy * f * d * 0.05;
         e.b.vx -= ux * f * d * 0.05; e.b.vy -= uy * f * d * 0.05;
       });
 
       nodes.forEach(function (n) {
-        n.vx += (W / 2 - n.x) * 0.0042;
-        n.vy += (H / 2 - n.y) * 0.0058;
+        n.vx += (W / 2 - n.x) * 0.0022;
+        n.vy += (H / 2 - n.y) * 0.0030;
         n.x += n.vx * cool * 0.5;
         n.y += n.vy * cool * 0.5;
         n.vx *= 0.82; n.vy *= 0.82;
@@ -1324,7 +1523,7 @@ var GRAPH = {
   // Run explicit circle-circle and label-rect-vs-circle collision fixes
   // after the physics settles, so nothing actually touches.
   function separate(passes) {
-    var labeled = nodes.filter(function (n) { return n.kind === 'project' || n.deg >= 2; });
+    var labeled = nodes; // every node is named
     for (var p = 0; p < passes; p++) {
       for (var i = 0; i < nodes.length; i++) {
         for (var j = i + 1; j < nodes.length; j++) {
@@ -1363,12 +1562,31 @@ var GRAPH = {
         });
       });
 
+      // label-vs-label: push apart any two label boxes that overlap
+      for (var i2 = 0; i2 < labeled.length; i2++) {
+        for (var j2 = i2 + 1; j2 < labeled.length; j2++) {
+          var A = labeled[i2], B = labeled[j2];
+          var aw = approxLabelHalfWidth(A) + 6, bw = approxLabelHalfWidth(B) + 6;
+          var ay = A.y - radius(A) - LABEL_GAP - 6, by = B.y - radius(B) - LABEL_GAP - 6;
+          var ox = aw + bw - Math.abs(A.x - B.x), oy = 16 - Math.abs(ay - by);
+          if (ox > 0 && oy > 0) {
+            if (oy < ox) {
+              var sy = (ay <= by ? -1 : 1) * (oy / 2 + 0.5);
+              A.y += sy; B.y -= sy;
+            } else {
+              var sx = (A.x <= B.x ? -1 : 1) * (ox / 2 + 0.5);
+              A.x += sx; B.x -= sx;
+            }
+          }
+        }
+      }
+
       nodes.forEach(clampToCanvas);
     }
   }
 
   solve(480);
-  separate(60);
+  separate(240);
 
   // remember the verified layout so "Reset layout" can restore it after dragging
   nodes.forEach(function (n) { n.x0 = n.x; n.y0 = n.y; });
@@ -1400,7 +1618,7 @@ var GRAPH = {
     gNodes.appendChild(n.el);
 
     // label only the hubs and the projects, so it stays readable
-    if (n.kind === 'project' || n.deg >= 2) {
+    if (true) {
       n.text = el('text', {
         class: 'gt' + (n.kind === 'project' ? ' gt-project' : ''),
         x: n.x, y: n.y - r - LABEL_GAP, 'text-anchor': 'middle'
@@ -1547,14 +1765,14 @@ var GRAPH = {
   // ---- text summary, doubles as the accessible fallback -- and each pill
   // is clickable, mirroring the matching node's highlight in the graph above
   if (list) {
-    nodes.filter(function (n) { return n.kind === 'concept' && n.deg > 1; })
+    nodes.filter(function (n) { return n.kind === 'concept' && n.deg >= 1; })
       .sort(function (a, b) { return b.deg - a.deg; })
       .forEach(function (n) {
         var li = document.createElement('li');
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'thread-pill';
-        btn.innerHTML = '<b>' + n.label + '</b> · ' + n.deg + ' projects';
+        btn.innerHTML = '<b>' + n.label + '</b> · ' + n.deg + (n.deg === 1 ? ' project' : ' projects');
         btn.addEventListener('click', function () {
           if (svg.classList.contains('is-focused') && n.el.classList.contains('on') && n.pillEl.classList.contains('on')) {
             clear();
