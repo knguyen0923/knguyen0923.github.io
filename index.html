@@ -411,7 +411,12 @@ a{color:inherit}
 
 .graph-tile{padding:0;overflow:hidden}
 
-#graph{display:block;width:100%;height:auto;background:#1E2B24;cursor:default}
+#graph{display:block;width:100%;height:auto;background:#1E2B24;cursor:default;
+  /* dragging a node must not start a text/element selection -- that's the
+     blue wash Safari paints over the tile */
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent}
+#graph *{-webkit-user-select:none;user-select:none}
 
 #graph .gl{stroke:rgba(99,164,108,.3);stroke-width:1;transition:opacity .16s ease}
 #graph .gn{transition:opacity .16s ease;cursor:grab;touch-action:none}
@@ -1451,6 +1456,14 @@ var GRAPH = {
     return n.kind === 'project' ? 7 : 4 + Math.min(n.deg, 6) * 2.1;
   }
 
+  function fontSizeOf(n) { return n.kind === 'project' ? 12 : 11; }
+  // a label sits above its node by default, or below it when the layout
+  // optimizer finds that clears more edges/nodes (n.below is set there)
+  function labelY(n) {
+    var r = radius(n);
+    return n.below ? n.y + r + LABEL_GAP + fontSizeOf(n) : n.y - r - LABEL_GAP;
+  }
+
   function approxLabelHalfWidth(n) {
     var fontSize = n.kind === 'project' ? 12 : 11;
     return (n.label.length * fontSize * 0.53) / 2;
@@ -1467,7 +1480,7 @@ var GRAPH = {
     return {
       left: side, right: side,
       top: EDGE_MARGIN + (hasLabel ? (r + LABEL_GAP + fontSize) : r),
-      bottom: EDGE_MARGIN + r
+      bottom: EDGE_MARGIN + (hasLabel ? (r + LABEL_GAP + fontSize) : r)
     };
   }
 
@@ -1588,6 +1601,72 @@ var GRAPH = {
   solve(480);
   separate(240);
 
+  // ---- clearance pass: nudge nodes, and flip labels above/below, until no
+  // label text sits under an edge, another node, or another label. A plain
+  // hill-climb on a cost that adds up every overlap -- cheap at this size,
+  // and seeded from the same PRNG so the result is the same on every load.
+  function labelRect(n) {
+    var hw = approxLabelHalfWidth(n) + 3, fs = fontSizeOf(n), by = labelY(n);
+    return { x0: n.x - hw, x1: n.x + hw, y0: by - fs - 1, y1: by + 3 };
+  }
+  // length of segment (x1,y1)-(x2,y2) that lies inside rect R (Liang-Barsky)
+  function clippedLen(x1, y1, x2, y2, R) {
+    var dx = x2 - x1, dy = y2 - y1, t0 = 0, t1 = 1;
+    var p = [-dx, dx, -dy, dy];
+    var q = [x1 - R.x0, R.x1 - x1, y1 - R.y0, R.y1 - y1];
+    for (var i = 0; i < 4; i++) {
+      if (p[i] === 0) { if (q[i] < 0) return 0; }
+      else {
+        var t = q[i] / p[i];
+        if (p[i] < 0) { if (t > t1) return 0; if (t > t0) t0 = t; }
+        else { if (t < t0) return 0; if (t < t1) t1 = t; }
+      }
+    }
+    return (t1 - t0) * Math.sqrt(dx * dx + dy * dy);
+  }
+  function layoutCost() {
+    var cost = 0, rects = nodes.map(labelRect);
+    for (var i = 0; i < nodes.length; i++) {
+      var R = rects[i], n = nodes[i];
+      for (var k = 0; k < edges.length; k++) {
+        var e = edges[k];
+        cost += 3 * clippedLen(e.a.x, e.a.y, e.b.x, e.b.y, R);
+      }
+      for (var j = 0; j < nodes.length; j++) {
+        if (j === i) continue;
+        var o = nodes[j], orad = radius(o) + 4;
+        var nx = Math.max(R.x0, Math.min(o.x, R.x1)), ny = Math.max(R.y0, Math.min(o.y, R.y1));
+        var d = Math.sqrt((o.x - nx) * (o.x - nx) + (o.y - ny) * (o.y - ny));
+        if (d < orad) cost += 8 * (orad - d + 4);
+        if (j > i) {
+          var Q = rects[j];
+          var ox = Math.min(R.x1, Q.x1) - Math.max(R.x0, Q.x0);
+          var oy = Math.min(R.y1, Q.y1) - Math.max(R.y0, Q.y0);
+          if (ox > 0 && oy > 0) cost += 6 * (ox + oy + 10);
+          var gap = Math.sqrt((o.x - n.x) * (o.x - n.x) + (o.y - n.y) * (o.y - n.y));
+          var need = radius(o) + radius(n) + 16;
+          if (gap < need) cost += 8 * (need - gap + 4);
+        }
+      }
+    }
+    return cost;
+  }
+  function clearLabels(iters) {
+    var best = layoutCost();
+    for (var it = 0; it < iters; it++) {
+      var n = nodes[Math.floor(rand() * nodes.length)];
+      var ox = n.x, oy = n.y, ob = n.below;
+      var step = 8 + 50 * (1 - it / iters);
+      if (rand() < 0.2) n.below = !n.below;
+      else { n.x += (rand() - 0.5) * 2 * step; n.y += (rand() - 0.5) * 2 * step; clampToCanvas(n); }
+      var c = layoutCost();
+      if (c <= best) best = c;
+      else { n.x = ox; n.y = oy; n.below = ob; }
+    }
+    return best;
+  }
+  clearLabels(20000);
+
   // remember the verified layout so "Reset layout" can restore it after dragging
   nodes.forEach(function (n) { n.x0 = n.x; n.y0 = n.y; });
 
@@ -1621,7 +1700,7 @@ var GRAPH = {
     if (true) {
       n.text = el('text', {
         class: 'gt' + (n.kind === 'project' ? ' gt-project' : ''),
-        x: n.x, y: n.y - r - LABEL_GAP, 'text-anchor': 'middle'
+        x: n.x, y: labelY(n), 'text-anchor': 'middle'
       });
       n.text.textContent = n.label;
       gText.appendChild(n.text);
@@ -1664,7 +1743,7 @@ var GRAPH = {
     n.el.setAttribute('cy', n.y);
     if (n.text) {
       n.text.setAttribute('x', n.x);
-      n.text.setAttribute('y', n.y - radius(n) - LABEL_GAP);
+      n.text.setAttribute('y', labelY(n));
     }
   }
   function placeEdges(n) {
@@ -1684,11 +1763,16 @@ var GRAPH = {
   }
 
   var dragMoved = false;
+  svg.addEventListener('selectstart', function (e) { e.preventDefault(); });
+  svg.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
   nodes.forEach(function (n) {
     var dragging = false, start = null;
 
     n.el.addEventListener('pointerdown', function (evt) {
+      evt.preventDefault();
+      var sel = window.getSelection && window.getSelection();
+      if (sel && sel.removeAllRanges) sel.removeAllRanges();
       dragging = true;
       dragMoved = false;
       start = toSvgPoint(evt);
