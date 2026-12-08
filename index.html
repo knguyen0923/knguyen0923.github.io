@@ -3,48 +3,24 @@
   ============================================================
   BENTO PORTFOLIO STARTER
   ============================================================
-  Search "EDIT-" to jump through every remaining placeholder in
-  document order — EDIT-01 first, EDIT-29 last. Each one is tagged
-  right where it lives, so one search + repeat-find walks the whole
-  file top to bottom instead of guessing which "[" or "REPLACE" is
-  next.
+  Design rules live in DESIGN_LAWS.md next to this file (local only).
 
-    EDIT-01  og:url meta tag (once deployed)
-    EDIT-02  og:image meta tag (needs a real 1200x630 screenshot)
-    EDIT-03  Name (.identity h1)
-    EDIT-04  Location (.identity .meta)
-    EDIT-05  "Open to" line
-    EDIT-06  Identity photo
-    EDIT-07  Hero video (slot 1 of 4)
-    EDIT-08  Currently reading
-    EDIT-09  Currently learning
-    EDIT-10  Email address
-    EDIT-11  LinkedIn URL
-    EDIT-12  Equi-Metrics video (slot 2 of 4)
-    EDIT-13  Equi-Metrics benchmark number
-    EDIT-14  Fih video (slot 3 of 4)
-    EDIT-15  Synthony video (slot 4 of 4)
-    EDIT-16  Equi-Metrics AMA dates
-    EDIT-17  Equi-Metrics AMA: hardest problem
-    EDIT-18  Equi-Metrics AMA: what I'd do differently
-    EDIT-19  Equi-Metrics AMA: why I built it
-    EDIT-20  Equi-Metrics photos (2)
-    EDIT-21  Fih AMA dates
-    EDIT-22  Fih AMA: hardest problem
-    EDIT-23  Fih AMA: why I built it
-    EDIT-24  Fih photos (3)
-    EDIT-25  Synthony AMA dates
-    EDIT-26  Synthony AMA: hardest problem
-    EDIT-27  Synthony AMA: what I'd do differently
-    EDIT-28  Synthony photos (2)
-    EDIT-29  Footer location
-    EDIT-30..34  Project cards added after Synthony (PikaRAG, SnackShot, XP,
-                 Portfolio, CoolMovieGamez): each has a video slot (30..34)
-                 and problem / outcome / owned lines (30a-c .. 34a-c)
+  Where things are:
+    - Section nav                      → <header class="site-nav">
+    - Hero bento                       → <main id="intro">: identity,
+                                          "Measured", "Now building",
+                                          "Currently" (EDIT-08/09), contact
+    - Concept graph                    → <section id="threads">
+    - Project cards                    → <section id="work">, one
+                                          <article id="p-ID"> each
+    - Write-ups                        → <section id="experience">,
+                                          rows #wu-equimetrics/-fih/-synthony
+    - Closing contact + footer         → <section id="contact">
 
-  Also worth knowing:
-    - Projects                         → <section id="work">
-    - AMA answers                      → <section id="experience">
+  Adding media: every card and the hero has a commented MEDIA SLOT,
+  PHOTO SLOT or PHOTO SLOTS note with the markup to paste back in.
+  When a "Now building" step finishes, move class="current" to the next
+  <li> in .track and mark the finished one class="done".
 
   Video guidance:
     - Encode to MP4 (h264) + WebM, muted, ~10-20s, under 2MB.
@@ -112,6 +88,7 @@
      these three exist because bright leaf/cyan text and dark-on-dark
      borders that read fine on --paper go nearly invisible on a light page. */
   --ground:var(--paper);
+  --prose-ink:#C7D6C5;    /* long-form answer text */
   --leaf-ink:var(--leaf);
   --focus:var(--accent);
 }
@@ -123,6 +100,7 @@
   --ink:#233329;
   --ink-soft:#46594A;
   --ink-faint:#6B7C6E;
+  --prose-ink:#2F4234;
   --leaf-ink:#1F7A3D;   /* leaf hue, darkened for text contrast on a light page */
   --focus:#0E7D72;      /* cyan hue, darkened — accent itself fails contrast on light */
   --line:rgba(35,51,41,.14);
@@ -178,7 +156,41 @@ a{color:inherit}
 
 /* ---------- theme toggle ---------- */
 
-.theme-row{display:flex;justify-content:flex-end;padding:2px 2px 10px}
+/* ---------- section nav ----------
+   recognition over recall: the sections are always visible, and the one
+   you're in is marked. The cyan underline is "active", the accent's one job. */
+
+.site-nav{
+  position:sticky;top:0;z-index:5;
+  display:flex;align-items:center;gap:22px;
+  padding:8px 2px;margin-bottom:10px;
+  background:var(--ground);
+  border-bottom:1px solid var(--line);
+}
+
+.nav-name{
+  font-weight:800;font-stretch:80%;font-size:1.02rem;letter-spacing:-.015em;
+  text-decoration:none;margin-right:auto;
+}
+
+.nav-links{display:flex;gap:20px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+
+.nav-links a{
+  font-size:.85rem;color:var(--ink-soft);text-decoration:none;white-space:nowrap;
+  padding:7px 0 5px;border-bottom:2px solid transparent;
+  transition:color .14s ease,border-color .14s ease;
+}
+
+.nav-links a:hover{color:var(--ink)}
+.nav-links a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--focus)}
+
+/* keep anchored targets clear of the sticky nav */
+section[id],article[id],.role-row[id]{scroll-margin-top:64px}
+
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .theme-toggle{
   width:34px;height:34px;
@@ -322,6 +334,7 @@ a{color:inherit}
 }
 
 .tile--ink h2{color:rgba(230,239,228,.5)}
+:root[data-theme="light"] .tile--ink h2{color:var(--ink-faint)}
 .tile--accent h2{color:rgba(35,51,41,.6)}
 
 .figure{
@@ -355,6 +368,36 @@ a{color:inherit}
 
 .tile--ink .now-list span{color:var(--sage)}
 
+/* ---------- measured (Pareto: the three strongest results, up front) ---------- */
+
+.proof-list{list-style:none;display:flex;flex-direction:column;justify-content:space-between;gap:14px;flex:1}
+.proof-list li + li{border-top:1px solid var(--line);padding-top:14px}
+.proof-list a{display:block;text-decoration:none;color:inherit}
+.proof-list .figure{display:block;font-size:clamp(1.9rem,3vw,2.4rem)}
+.proof-what{display:block;font-family:var(--prose);font-size:.92rem;line-height:1.4;color:var(--ink-soft);margin-top:5px}
+.proof-src{display:inline-block;font-size:.76rem;font-weight:500;color:var(--leaf-ink);margin-top:6px;border-bottom:1px solid transparent}
+.proof-list a:hover .proof-src{border-bottom-color:var(--leaf-ink)}
+
+/* ---------- now building (goal gradient: visible progress toward done) ---------- */
+
+.build-title{font-family:var(--prose);font-size:1.08rem;line-height:1.45;margin-bottom:22px}
+.build-title a{color:var(--leaf-ink);text-decoration:none;border-bottom:1px solid var(--leaf-ink);font-weight:500}
+
+.track{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:auto}
+.track li{position:relative;padding:24px 12px 0 0;font-size:.8rem;line-height:1.35;color:var(--ink-faint)}
+.track li::before{
+  content:"";position:absolute;top:3px;left:0;z-index:1;
+  width:12px;height:12px;border-radius:50%;
+  border:1.5px solid var(--line-strong);background:var(--panel);
+}
+.track li::after{content:"";position:absolute;top:9px;left:12px;right:0;height:1.5px;background:var(--line-strong)}
+.track li:last-child::after{display:none}
+.track .done{color:var(--ink-soft)}
+.track .done::before{background:var(--leaf-ink);border-color:var(--leaf-ink)}
+.track .done::after{background:var(--leaf-ink)}
+.track .current{color:var(--ink);font-weight:500}
+.track .current::before{border:2px solid var(--focus)}
+
 /* ---------- contact strip ---------- */
 
 .contact{
@@ -370,17 +413,21 @@ a{color:inherit}
 
 .links{display:flex;flex-wrap:wrap;gap:8px}
 
-.links a{
+.links a,.links button{
+  font:inherit;
+  color:inherit;
+  background:none;
+  cursor:pointer;
   text-decoration:none;
   font-size:.85rem;
   font-weight:500;
   padding:8px 15px;
-  border:1px solid rgba(230,239,228,.26);
+  border:1px solid var(--line-strong);
   border-radius:2px;
   transition:background .14s ease;
 }
 
-.links a:hover{background:rgba(230,239,228,.1)}
+.links a:hover,.links button:hover{background:rgba(99,164,108,.12)}
 
 .links a.links--primary{
   background:var(--leaf);
@@ -525,6 +572,22 @@ a{color:inherit}
 .proj{padding:0;overflow:hidden}
 
 .proj-body{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.proj-main,.proj-side{display:flex;flex-direction:column;gap:14px}
+.proj-side{margin-top:auto}
+
+/* common region: title + status share a header, stack + links share a footer */
+.proj-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px}
+.proj-foot{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+
+/* similarity: one label shape, the marker says which kind */
+.status{display:inline-flex;align-items:center;gap:7px;font-size:.76rem;font-weight:500;color:var(--ink-soft);white-space:nowrap}
+.status::before{content:"";flex:none;width:8px;height:8px;border-radius:50%}
+.status--live::before{background:var(--leaf-ink)}
+.status--progress::before{border:1.5px solid var(--leaf-ink)}
+.status--local::before{width:10px;height:1.5px;border-radius:0;background:var(--ink-soft)}
+
+.proj--wide .proj-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px 44px;align-items:start}
+.proj--wide .proj-side{margin-top:0;padding-top:42px}
 
 .proj-body h3{
   font-size:1.28rem;
@@ -552,7 +615,7 @@ a{color:inherit}
 .owned{font-size:.85rem;color:var(--ink-soft)}
 .owned b{font-weight:500;color:var(--ink)}
 
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
 
 .stack li{
   list-style:none;
@@ -564,19 +627,22 @@ a{color:inherit}
   color:var(--ink-soft);
 }
 
-.proj-links{display:flex;gap:16px;font-size:.85rem;font-weight:500}
+.proj-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;font-weight:500}
 
-.proj-links a{
+/* links and in-page buttons do the same job (take you somewhere), so they look the same */
+.proj-links a,.linkish,.graph-goto{
+  font:inherit;font-size:.85rem;font-weight:500;background:none;cursor:pointer;
   color:var(--leaf-ink);
   text-decoration:none;
+  border:0;
   border-bottom:1px solid rgba(99,212,113,.35);
-  padding-bottom:1px;
+  border-radius:0;
+  padding:0 0 1px;
 }
+.proj-links a:hover,.linkish:hover,.graph-goto:hover{border-bottom-color:var(--leaf-ink)}
 
-.proj-links a:hover{border-bottom-color:var(--leaf-ink)}
-
-.proj--hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch}
-.proj--hero .media{min-height:100%}
+.graph-goto[hidden]{display:none}
+.graph-bar .graph-goto{margin-right:auto;margin-left:4px;font-size:.77rem}
 
 /* ---------- AMA experience ---------- */
 
@@ -651,7 +717,7 @@ a{color:inherit}
   font-size:1.05rem;
   line-height:1.7;
   letter-spacing:.004em;
-  color:#C7D6C5;
+  color:var(--prose-ink);
 }
 
 /* PHOTO SLOT */
@@ -674,8 +740,15 @@ a{color:inherit}
 
 .shot img{width:100%;height:100%;object-fit:cover}
 
-footer{
-  margin:56px 0 20px;
+/* peak-end: the page ends on the way to reach you, not a bare footer */
+.closing{margin-top:56px;padding:34px 30px;gap:22px}
+.closing h2{
+  font-family:var(--prose);font-weight:400;font-size:clamp(1.3rem,2.4vw,1.75rem);
+  line-height:1.3;letter-spacing:0;color:var(--ink);max-width:30ch;margin:0;
+}
+
+.site-foot{
+  margin:22px 0 20px;
   padding-top:18px;
   border-top:1px solid var(--line);
   font-size:.8rem;
@@ -685,6 +758,9 @@ footer{
   flex-wrap:wrap;
   gap:10px;
 }
+
+.site-foot a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.site-foot a:hover{color:var(--ink)}
 
 /* ---------- entrance: one orchestrated reveal ---------- */
 
@@ -708,7 +784,8 @@ footer{
   .bento{grid-template-columns:repeat(2,1fr)}
   .s4,.s6,.s3{grid-column:span 2}
   .r2,.r3{grid-row:auto}
-  .proj--hero{grid-template-columns:1fr}
+  .proj--wide .proj-body{grid-template-columns:1fr}
+  .proj--wide .proj-side{padding-top:0}
   .role-head{
     grid-template-columns:38px 1fr 18px;
     grid-template-areas:"logo title chev" ". stack ." ". dates .";
@@ -727,15 +804,30 @@ footer{
   .bento{grid-template-columns:1fr}
   .s2,.s3,.s4,.s6{grid-column:span 1}
   .identity{padding:24px}
+  .site-nav{gap:14px}
+  .nav-name{display:none}
+  .nav-links{gap:13px}
+  .nav-links a{font-size:.8rem}
+  .track{grid-template-columns:1fr}
+  .track li{padding:0 0 14px 24px}
+  .track li::after{top:17px;bottom:0;left:5px;right:auto;width:1.5px;height:auto}
+  .closing{padding:26px 22px}
   .shot{width:100%;height:150px}
 }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#work">Skip to selected work</a>
-<div class="wrap">
+<div class="wrap" id="top">
 
-<div class="theme-row">
+<header class="site-nav">
+  <a class="nav-name" href="#top">K. Nguyen</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#threads">Connections</a>
+    <a href="#work">Projects</a>
+    <a href="#experience">Write-ups</a>
+    <a href="#contact">Contact</a>
+  </nav>
   <button class="theme-toggle" id="themeToggle" type="button">
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
       <circle cx="12" cy="12" r="4.2"/>
@@ -745,10 +837,10 @@ footer{
       <path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"/>
     </svg>
   </button>
-</div>
+</header>
 
 <!-- ============ HERO BENTO ============ -->
-<main class="bento">
+<main class="bento" id="intro">
 
   <section class="tile identity s4 r2">
     <div>
@@ -771,34 +863,56 @@ footer{
     </div>
   </section>
 
-  <section class="tile tile--flush s2 r2">
-    <!-- EDIT-06: PHOTO SLOT — a real photo of you or your desk reads warmer than an avatar -->
-    <div class="media media--tall">
-      <span class="media-note">Photo slot</span>
-    </div>
+  <!-- PHOTO / VIDEO SLOTS: the hero used to hold a photo tile and a video
+       tile. They're replaced by "Measured" and "Now building" until real media
+       exists. To bring one back, swap a tile for:
+       <section class="tile tile--flush s2 r2"><div class="media media--tall">
+         <img src="photo.jpg" alt="..."></div></section> -->
+  <section class="tile proof s2 r2" aria-labelledby="proof-h">
+    <h2 id="proof-h">Measured</h2>
+    <ul class="proof-list">
+      <li>
+        <a href="#p-equimetrics">
+          <span class="figure">0%</span>
+          <span class="proof-what">of LLM claims shown to users are unsupported by the data, down from 15.6% before the fact-checker</span>
+          <span class="proof-src">Equi-Metrics</span>
+        </a>
+      </li>
+      <li>
+        <a href="#p-xpagents">
+          <span class="figure">3.2&times;</span>
+          <span class="proof-what">fewer steps to 95% success with an exploration bonus, on 10 of 10 seeds</span>
+          <span class="proof-src">XP</span>
+        </a>
+      </li>
+      <li>
+        <a href="#p-pikarag">
+          <span class="figure">48/48</span>
+          <span class="proof-what">test questions with the right source in the top five retrieved, up from 46</span>
+          <span class="proof-src">PikaRAG</span>
+        </a>
+      </li>
+    </ul>
   </section>
 
-  <section class="tile tile--flush s3">
-    <!-- EDIT-07: VIDEO SLOT 1 — above the fold, so preload it -->
-    <div class="media media--wide">
-      <!--
-      <video poster="clips/reel-poster.jpg" autoplay muted loop playsinline>
-        <source src="clips/reel.webm" type="video/webm">
-        <source src="clips/reel.mp4" type="video/mp4">
-      </video>
-      -->
-      <span class="media-note">Video slot — 16:9 loop</span>
-    </div>
+  <section class="tile build s3" aria-labelledby="build-h">
+    <h2 id="build-h">Now building</h2>
+    <p class="build-title"><a href="#p-fih">Fih</a>, a fish that talks back, running on an ESP32</p>
+    <ol class="track">
+      <li class="done">Firmware and 65 tests</li>
+      <li class="done">Mic capturing audio</li>
+      <li class="current" aria-current="step">Voice round trip through Gemini</li>
+      <li>Bluetooth speaker and motors</li>
+    </ol>
   </section>
 
   <section class="tile tile--ink s3">
     <h2>Currently</h2>
     <ul class="now-list">
-      <li><span>Building</span> Fih on real hardware — the mic works, the fish is next</li>
       <!-- EDIT-08: reading -->
-      <li><span>Reading</span> <cite>Designing Machine Learning Systems</cite>, Chip Huyen</li>
+      <li><span>Reading</span> <p><cite>Designing Machine Learning Systems</cite>, Chip Huyen</p></li>
       <!-- EDIT-09: learning -->
-      <li><span>Learning</span> How to check LLM output against real data before anyone sees it</li>
+      <li><span>Learning</span> <p>How to check LLM output against real data before anyone sees it</p></li>
     </ul>
   </section>
 
@@ -807,6 +921,7 @@ footer{
     <div class="links">
       <!-- EDIT-10: email -->
       <a class="links--primary" href="mailto:knguyen3159@gmail.com">Email me</a>
+      <button class="copy-email" type="button" data-email="knguyen3159@gmail.com">Copy email</button>
       <a href="https://github.com/knguyen0923">GitHub</a>
       <!-- EDIT-11: linkedin — hidden until there is a real profile URL; uncomment and fill in
       <a href="https://linkedin.com/in/">LinkedIn</a>
@@ -819,8 +934,8 @@ footer{
 <!-- ============ CONCEPT GRAPH ============ -->
 <section id="threads">
   <div class="band">
-    <h2>What keeps showing up</h2>
-    <p>Eight projects, linked to the ideas underneath them.</p>
+    <h2>Connections</h2>
+    <p>What keeps showing up: eight projects, linked to the ideas underneath them.</p>
   </div>
 
   <div class="tile graph-tile">
@@ -828,7 +943,8 @@ footer{
          aria-label="A network graph linking each project to the concepts it uses. Concepts shared by several projects appear as larger nodes. Drag a node to move it.">
     </svg>
     <div class="graph-bar">
-      <span class="graph-hint">Click a node to see what's connected, drag to move it</span>
+      <span class="graph-hint">Select a node to see its links, or drag it</span>
+      <a class="graph-goto" id="graphGoto" href="#work" hidden>Go to card</a>
       <button class="graph-reset" id="graphReset" type="button">Reset layout</button>
     </div>
     <ul class="threads-list" id="threadsList"></ul>
@@ -838,291 +954,237 @@ footer{
 <!-- ============ PROJECTS ============ -->
 <section id="work" tabindex="-1">
   <div class="band">
-    <h2>Selected work</h2>
-    <p>Every project, in the same shape: the problem, what it does, and what I built.</p>
+    <h2>Projects</h2>
+    <p>Each one in the same shape: the problem, what it does, and what I built.</p>
   </div>
 
   <div class="bento">
 
-    <article class="tile proj proj--hero s6">
-      <!-- EDIT-12: VIDEO SLOT — screen-record picking a race and running the model -->
-      <div class="media">
-        <!--
-        <video poster="clips/equi-poster.jpg" preload="none" muted loop playsinline controls>
-          <source src="clips/equi.mp4" type="video/mp4">
-        </video>
-        -->
-        <span class="media-note">Video slot — demo walkthrough</span>
-      </div>
+    <article class="tile proj s6 proj--wide" id="p-equimetrics">
+      <!-- MEDIA SLOT (Video slot — demo walkthrough): when you have a clip, put this back as the
+           article's first child:
+           <div class="media media--wide"><video poster="clips/equimetrics-poster.jpg"
+             preload="none" muted loop playsinline controls>
+             <source src="clips/equimetrics.mp4" type="video/mp4"></video></div> -->
       <div class="proj-body">
-        <h3>Equi-Metrics</h3>
-        <p class="problem">
-          Horse racing results depend on pedigree, past form, and the shape of
-          the field — signals that live in different places and don't combine
-          cleanly. Started as a capstone, became a paper at the Future
-          Technologies Conference (Berlin, 2026), and grew into a deployed app.
-        </p>
-        <p class="outcome">
-          Elo ratings plus sire, damsire, and dam features trained across
-          XGBRanker, CatBoost, LightGBM, and a tuned neural net. XGBRanker
-          serves live inference. An LLM layer explains each prediction, and
-          the fact-checker I built around it cut unsupported claims from 15.6%
-          of generated claims to 0% of shown claims on a 50-race eval.
-          <!-- EDIT-13 (filled with the fact-checker eval; swap in a ranking metric
-               once XGBRanker is retrained after the leak/alignment fixes): ADD the number. Ranking accuracy, NDCG, top-3 hit rate,
-               whatever you measured. This line is where a recruiter decides
-               whether to keep reading. -->
-        </p>
-        <p class="owned">
-          <b>I built</b> the feature pipeline, the model comparison, the
-          FastAPI inference service, and the React frontend.
-        </p>
-        <ul class="stack">
-          <li>Python</li><li>XGBoost</li><li>FastAPI</li><li>MongoDB</li><li>React</li>
-        </ul>
-        <div class="proj-links">
-          <a href="https://equi-metrics.vercel.app">Live app</a>
-          <a href="https://equi-metrics-api.onrender.com/docs">API docs</a>
-          <a href="https://github.com/knguyen0923/Equi-Metrics">Source</a>
+        <div class="proj-main">
+          <header class="proj-head">
+            <h3>Equi-Metrics</h3>
+            <span class="status status--live">Live</span>
+          </header>
+          <p class="problem">Horse racing results depend on pedigree, past form, and the shape of the field — signals that live in different places and don't combine cleanly. Started as a capstone, became a paper at the Future Technologies Conference (Berlin, 2026), and grew into a deployed app.</p>
+          <p class="outcome">Elo ratings plus sire, damsire, and dam features trained across XGBRanker, CatBoost, LightGBM, and a tuned neural net. XGBRanker serves live inference. An LLM layer explains each prediction, and the fact-checker I built around it cut unsupported claims from 15.6% of generated claims to 0% of shown claims on a 50-race eval.</p>
+        </div>
+        <div class="proj-side">
+          <p class="owned"><b>I built</b> the feature pipeline, the model comparison, the FastAPI inference service, and the React frontend.</p>
+          <footer class="proj-foot">
+            <ul class="stack"><li>Python</li><li>XGBoost</li><li>FastAPI</li><li>MongoDB</li><li>React</li></ul>
+            <div class="proj-links">
+            <a href="https://equi-metrics.vercel.app">Live app</a>
+            <a href="https://equi-metrics-api.onrender.com/docs">API docs</a>
+            <a href="https://github.com/knguyen0923/Equi-Metrics">Source</a>
+            <button class="linkish" type="button" data-graph="equimetrics">Show in graph</button>
+            <button class="linkish" type="button" data-writeup="wu-equimetrics">Read the write-up</button>
+            </div>
+          </footer>
         </div>
       </div>
     </article>
 
-    <article class="tile proj s3">
-      <!-- EDIT-14: VIDEO SLOT — this is the one. Film the fish talking back.
-           Physical hardware beats a screen recording every time. -->
-      <div class="media media--wide">
-        <span class="media-note">Video slot — the fish, talking</span>
-      </div>
+    <article class="tile proj s3" id="p-pikarag">
+      <!-- MEDIA SLOT (Video slot — /ask answering a VGC question): when you have a clip, put this back as the
+           article's first child:
+           <div class="media media--wide"><video poster="clips/pikarag-poster.jpg"
+             preload="none" muted loop playsinline controls>
+             <source src="clips/pikarag.mp4" type="video/mp4"></video></div> -->
       <div class="proj-body">
-        <h3>Fih</h3>
-        <p class="problem">
-          A voice assistant with no local server, no relay machine, and no
-          wake-word engine — just an ESP32 and a button.
-        </p>
-        <p class="outcome">
-          Push to talk, release, hear a spoken reply. Between questions it's
-          an ordinary Bluetooth speaker, with two DC motors that speed up and
-          slow down against whatever's playing.
-        </p>
-        <ul class="stack">
-          <li>C++</li><li>ESP32</li><li>Gemini API</li><li>Bluetooth A2DP</li>
-        </ul>
-        <div class="proj-links">
-          <a href="https://github.com/knguyen0923/Fih">Source</a>
+        <div class="proj-main">
+          <header class="proj-head">
+            <h3>PikaRAG</h3>
+            <span class="status status--live">Live on Discord</span>
+          </header>
+          <p class="problem">Competitive Pokémon questions need two kinds of answer: facts about sets and usage, which a language model will happily make up, and damage numbers, which have to be exactly right.</p>
+          <p class="outcome">A Discord bot that answers VGC questions from retrieved PokéAPI and Pikalytics data with cited sources, refuses out-of-domain questions, and sends damage math to a ported calculator instead of the model. Entity-aware filtering took retrieval recall@5 from 46/48 to 48/48 on its golden Q&amp;A set, at $0 per query on a self-hosted model.</p>
+        </div>
+        <div class="proj-side">
+          <p class="owned"><b>I built</b> the hybrid BM25 and vector retrieval, the damage-calculator port from JavaScript to Python, the data pipeline, the eval harness, and the Discord bot.</p>
+          <footer class="proj-foot">
+            <ul class="stack"><li>Python</li><li>ChromaDB</li><li>sentence-transformers</li><li>Ollama</li><li>Discord</li></ul>
+            <div class="proj-links">
+            <a href="https://github.com/knguyen0923/PikaRAG">Source</a>
+            <button class="linkish" type="button" data-graph="pikarag">Show in graph</button>
+            </div>
+          </footer>
         </div>
       </div>
     </article>
 
-    <article class="tile proj s3">
-      <!-- EDIT-15: VIDEO SLOT — audio in, three scores rendering out -->
-      <div class="media media--wide">
-        <span class="media-note">Video slot — transcription run</span>
-      </div>
+    <article class="tile proj s3" id="p-xpagents">
+      <!-- MEDIA SLOT (Video slot — agents exploring a gridworld): when you have a clip, put this back as the
+           article's first child:
+           <div class="media media--wide"><video poster="clips/xpagents-poster.jpg"
+             preload="none" muted loop playsinline controls>
+             <source src="clips/xpagents.mp4" type="video/mp4"></video></div> -->
       <div class="proj-body">
-        <h3>Synthony</h3>
-        <p class="problem">
-          Learning a song by ear is slow, and the sheet music you can find is
-          rarely at the difficulty you need.
-        </p>
-        <p class="outcome">
-          Takes a file, a YouTube or Spotify link, or a scanned QR code and
-          returns three MusicXML scores at easy, medium, and hard. Full mixes
-          get separated into stems and rearranged for two hands.
-        </p>
-        <ul class="stack">
-          <li>Python</li><li>Source separation</li><li>MusicXML</li><li>FastAPI</li>
-        </ul>
-        <div class="proj-links">
-          <a href="https://github.com/knguyen0923/Synthony">Source</a>
+        <div class="proj-main">
+          <header class="proj-head">
+            <h3>XP</h3>
+            <span class="status status--local">Finished study</span>
+          </header>
+          <p class="problem">An exploration bonus is usually tested on the task it was tuned for. XP asks when it actually pays off, and where it breaks once the world moves away from those conditions.</p>
+          <p class="outcome">Compares a reward-driven agent with the same agent plus an uncertainty bonus across a changing bandit, MiniGrid, and Pokémon Showdown battles, each tuned once, frozen, and scored on held-out seeds with bootstrap CIs. On MultiRoom the bonus reached 95% success in 0.70M steps against 2.23M, faster on 10 of 10 seeds; DoorKey and Showdown were ties.</p>
+        </div>
+        <div class="proj-side">
+          <p class="owned"><b>I built</b> the tune-freeze-evaluate protocol, the bandit, PPO and RND agents, the Showdown environment, and the bootstrap statistics.</p>
+          <footer class="proj-foot">
+            <ul class="stack"><li>Python</li><li>PyTorch</li><li>MiniGrid</li><li>poke-env</li></ul>
+            <div class="proj-links">
+            <a href="https://github.com/knguyen0923/xp-agents">Source</a>
+            <button class="linkish" type="button" data-graph="xpagents">Show in graph</button>
+            </div>
+          </footer>
         </div>
       </div>
     </article>
 
-    <article class="tile proj s3">
-      <!-- EDIT-30: PikaRAG VIDEO SLOT -->
-      <div class="media media--wide">
-        <span class="media-note">Video slot — /ask answering a VGC question</span>
-      </div>
+    <article class="tile proj s3" id="p-synthony">
+      <!-- MEDIA SLOT (Video slot — transcription run): when you have a clip, put this back as the
+           article's first child:
+           <div class="media media--wide"><video poster="clips/synthony-poster.jpg"
+             preload="none" muted loop playsinline controls>
+             <source src="clips/synthony.mp4" type="video/mp4"></video></div> -->
       <div class="proj-body">
-        <h3>PikaRAG</h3>
-        <!-- EDIT-30a: problem — what was hard or missing before this existed -->
-        <p class="problem">
-          Competitive Pokémon questions need two kinds of answer:
-          facts about sets and usage, which a language model will
-          happily make up, and damage numbers, which have to be
-          exactly right.
-        </p>
-        <!-- EDIT-30b: outcome — what it does now, with a number if you have one -->
-        <p class="outcome">
-          A Discord bot that answers VGC questions from retrieved
-          PokéAPI and Pikalytics data with cited sources, refuses
-          out-of-domain questions, and sends damage math to a
-          ported calculator instead of the model. Entity-aware
-          filtering took retrieval recall@5 from 46/48 to 48/48 on
-          its golden Q&amp;A set, at $0 per query on a self-hosted
-          model.
-        </p>
-        <!-- EDIT-30c: what you personally built -->
-        <p class="owned">
-          <b>I built</b> the hybrid BM25 and vector retrieval, the
-          damage-calculator port from JavaScript to Python, the
-          data pipeline, the eval harness, and the Discord bot.
-        </p>
-        <ul class="stack">
-          <li>Python</li><li>ChromaDB</li><li>sentence-transformers</li><li>Ollama</li><li>Discord</li>
-        </ul>
-        <div class="proj-links">
-          <a href="https://github.com/knguyen0923/PikaRAG">Source</a>
+        <div class="proj-main">
+          <header class="proj-head">
+            <h3>Synthony</h3>
+            <span class="status status--local">Runs locally</span>
+          </header>
+          <p class="problem">Learning a song by ear is slow, and the sheet music you can find is rarely at the difficulty you need.</p>
+          <p class="outcome">Takes a file, a YouTube or Spotify link, or a scanned QR code and returns three MusicXML scores at easy, medium, and hard. Full mixes get separated into stems and rearranged for two hands.</p>
+        </div>
+        <div class="proj-side">
+          <footer class="proj-foot">
+            <ul class="stack"><li>Python</li><li>Source separation</li><li>MusicXML</li><li>FastAPI</li></ul>
+            <div class="proj-links">
+            <a href="https://github.com/knguyen0923/Synthony">Source</a>
+            <button class="linkish" type="button" data-graph="synthony">Show in graph</button>
+            <button class="linkish" type="button" data-writeup="wu-synthony">Read the write-up</button>
+            </div>
+          </footer>
         </div>
       </div>
     </article>
 
-    <article class="tile proj s3">
-      <!-- EDIT-31: SnackShot VIDEO SLOT -->
-      <div class="media media--wide">
-        <span class="media-note">Video slot — photo in, macros out</span>
-      </div>
+    <article class="tile proj s3" id="p-snackshot">
+      <!-- MEDIA SLOT (Video slot — photo in, macros out): when you have a clip, put this back as the
+           article's first child:
+           <div class="media media--wide"><video poster="clips/snackshot-poster.jpg"
+             preload="none" muted loop playsinline controls>
+             <source src="clips/snackshot.mp4" type="video/mp4"></video></div> -->
       <div class="proj-body">
-        <h3>SnackShot</h3>
-        <!-- EDIT-31a: problem — what was hard or missing before this existed -->
-        <p class="problem">
-          Photo calorie trackers usually hand the whole picture to
-          one model and return a number you can't check.
-        </p>
-        <!-- EDIT-31b: outcome — what it does now, with a number if you have one -->
-        <p class="outcome">
-          A Telegram bot that runs a meal photo through three
-          separate stages: food detection, portion sizing scaled
-          from a plate in frame, and a USDA FoodData Central
-          lookup, with a button to correct low-confidence matches.
-          The pipeline is covered by 102 automated tests; it
-          hasn't been run on real photos or deployed yet.
-        </p>
-        <!-- EDIT-31c: what you personally built -->
-        <p class="owned">
-          <b>I built</b> the portion and nutrition math, plate
-          detection and the Roboflow wrapper, the USDA client, and
-          the Telegram bot.
-        </p>
-        <ul class="stack">
-          <li>Python</li><li>OpenCV</li><li>Roboflow</li><li>USDA FoodData Central</li><li>Telegram</li>
-        </ul>
-        <div class="proj-links">
-          <a href="https://github.com/knguyen0923/SnackShot">Source</a>
+        <div class="proj-main">
+          <header class="proj-head">
+            <h3>SnackShot</h3>
+            <span class="status status--progress">Not deployed yet</span>
+          </header>
+          <p class="problem">Photo calorie trackers usually hand the whole picture to one model and return a number you can't check.</p>
+          <p class="outcome">A Telegram bot that runs a meal photo through three separate stages: food detection, portion sizing scaled from a plate in frame, and a USDA FoodData Central lookup, with a button to correct low-confidence matches. The pipeline is covered by 102 automated tests; it hasn't been run on real photos or deployed yet.</p>
+        </div>
+        <div class="proj-side">
+          <p class="owned"><b>I built</b> the portion and nutrition math, plate detection and the Roboflow wrapper, the USDA client, and the Telegram bot.</p>
+          <footer class="proj-foot">
+            <ul class="stack"><li>Python</li><li>OpenCV</li><li>Roboflow</li><li>USDA FoodData Central</li><li>Telegram</li></ul>
+            <div class="proj-links">
+            <a href="https://github.com/knguyen0923/SnackShot">Source</a>
+            <button class="linkish" type="button" data-graph="snackshot">Show in graph</button>
+            </div>
+          </footer>
         </div>
       </div>
     </article>
 
-    <article class="tile proj s3">
-      <!-- EDIT-32: XP VIDEO SLOT -->
-      <div class="media media--wide">
-        <span class="media-note">Video slot — agents exploring a gridworld</span>
-      </div>
+    <article class="tile proj s3" id="p-coolmoviegamez">
+      <!-- MEDIA SLOT (Video slot — walkthrough): when you have a clip, put this back as the
+           article's first child:
+           <div class="media media--wide"><video poster="clips/coolmoviegamez-poster.jpg"
+             preload="none" muted loop playsinline controls>
+             <source src="clips/coolmoviegamez.mp4" type="video/mp4"></video></div> -->
       <div class="proj-body">
-        <h3>XP</h3>
-        <!-- EDIT-32a: problem — what was hard or missing before this existed -->
-        <p class="problem">
-          An exploration bonus is usually tested on the task it
-          was tuned for. XP asks when it actually pays off, and
-          where it breaks once the world moves away from those
-          conditions.
-        </p>
-        <!-- EDIT-32b: outcome — what it does now, with a number if you have one -->
-        <p class="outcome">
-          Compares a reward-driven agent with the same agent plus
-          an uncertainty bonus across a changing bandit, MiniGrid,
-          and Pokémon Showdown battles, each tuned once, frozen,
-          and scored on held-out seeds with bootstrap CIs. On
-          MultiRoom the bonus reached 95% success in 0.70M steps
-          against 2.23M, faster on 10 of 10 seeds; DoorKey and
-          Showdown were ties.
-        </p>
-        <!-- EDIT-32c: what you personally built -->
-        <p class="owned">
-          <b>I built</b> the tune-freeze-evaluate protocol, the
-          bandit, PPO and RND agents, the Showdown environment,
-          and the bootstrap statistics.
-        </p>
-        <ul class="stack">
-          <li>Python</li><li>PyTorch</li><li>MiniGrid</li><li>poke-env</li>
-        </ul>
-        <div class="proj-links">
-          <a href="https://github.com/knguyen0923/xp-agents">Source</a>
+        <div class="proj-main">
+          <header class="proj-head">
+            <h3>CoolMovieGamez</h3>
+            <span class="status status--live">Live, team project</span>
+          </header>
+          <p class="problem">A CSC 300 team project: a site of movie mini-games with accounts, coins, and leaderboards.</p>
+          <p class="outcome">Two games built on IMDb data. In HiLo you pick which movie has more IMDb votes; in Guessr you pin where a movie is set on a map, with the setting supplied by Gemini. Scores feed per-game leaderboards and coins for a cosmetics shop, with the frontend on Vercel and the API on Render.</p>
+        </div>
+        <div class="proj-side">
+          <p class="owned"><b>I built</b> the leaderboards (model, routes, and page), the admin dashboard and its score charts, the HiLo movie-fetch route, and the Vercel and Render deployment.</p>
+          <footer class="proj-foot">
+            <ul class="stack"><li>JavaScript</li><li>React</li><li>Express</li><li>MongoDB</li><li>Gemini API</li></ul>
+            <div class="proj-links">
+            <a href="https://cool-movie-gamez.vercel.app">Live app</a>
+            <a href="https://github.com/knguyen0923/CoolMovieGamez">Source</a>
+            <button class="linkish" type="button" data-graph="coolmoviegamez">Show in graph</button>
+            </div>
+          </footer>
         </div>
       </div>
     </article>
 
-    <article class="tile proj s3">
-      <!-- EDIT-33: Portfolio VIDEO SLOT -->
-      <div class="media media--wide">
-        <span class="media-note">Video slot — the graph being dragged around</span>
-      </div>
+    <article class="tile proj s3" id="p-portfolio">
+      <!-- MEDIA SLOT (Video slot — the graph being dragged around): when you have a clip, put this back as the
+           article's first child:
+           <div class="media media--wide"><video poster="clips/portfolio-poster.jpg"
+             preload="none" muted loop playsinline controls>
+             <source src="clips/portfolio.mp4" type="video/mp4"></video></div> -->
       <div class="proj-body">
-        <h3>Portfolio</h3>
-        <!-- EDIT-33a: problem — what was hard or missing before this existed -->
-        <p class="problem">
-          A list of repo links doesn't show what connects the
-          projects, or which ideas keep coming back across them.
-        </p>
-        <!-- EDIT-33b: outcome — what it does now, with a number if you have one -->
-        <p class="outcome">
-          A single HTML file with no build step or framework. Its
-          centerpiece is a graph linking 8 projects to the 13
-          concepts they use, laid out from a fixed seed so it
-          lands the same way every load, with draggable nodes and
-          a reset. Light and dark themes follow the OS and
-          remember a manual choice.
-        </p>
-        <!-- EDIT-33c: what you personally built -->
-        <p class="owned">
-          <b>I built</b> the page, the concept graph and its
-          seeded layout, the theme toggle, and the Python scripts
-          that generate the graph data and QR code.
-        </p>
-        <ul class="stack">
-          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li>
-        </ul>
-        <div class="proj-links">
-          <a href="https://github.com/knguyen0923/Portfolio">Source</a>
+        <div class="proj-main">
+          <header class="proj-head">
+            <h3>Portfolio</h3>
+            <span class="status status--live">Live, this site</span>
+          </header>
+          <p class="problem">A list of repo links doesn't show what connects the projects, or which ideas keep coming back across them.</p>
+          <p class="outcome">A single HTML file with no build step or framework. Its centerpiece is a graph linking 8 projects to the 13 concepts they use, laid out from a fixed seed so it lands the same way every load, with draggable nodes and a reset. Light and dark themes follow the OS and remember a manual choice.</p>
+        </div>
+        <div class="proj-side">
+          <p class="owned"><b>I built</b> the page, the concept graph and its seeded layout, the theme toggle, and the Python scripts that generate the graph data and QR code.</p>
+          <footer class="proj-foot">
+            <ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li></ul>
+            <div class="proj-links">
+            <a href="https://github.com/knguyen0923/knguyen0923.github.io">Source</a>
+            <button class="linkish" type="button" data-graph="portfolio">Show in graph</button>
+            </div>
+          </footer>
         </div>
       </div>
     </article>
 
-    <article class="tile proj s6">
-      <!-- EDIT-34: CoolMovieGamez VIDEO SLOT -->
-      <div class="media media--wide">
-        <span class="media-note">Video slot — walkthrough</span>
-      </div>
+    <article class="tile proj s6 proj--wide" id="p-fih">
+      <!-- MEDIA SLOT (Video slot — the fish, talking): when you have a clip, put this back as the
+           article's first child:
+           <div class="media media--wide"><video poster="clips/fih-poster.jpg"
+             preload="none" muted loop playsinline controls>
+             <source src="clips/fih.mp4" type="video/mp4"></video></div> -->
       <div class="proj-body">
-        <h3>CoolMovieGamez</h3>
-        <!-- EDIT-34a: problem — what was hard or missing before this existed -->
-        <p class="problem">
-          A CSC 300 team project: a site of movie mini-games with
-          accounts, coins, and leaderboards.
-        </p>
-        <!-- EDIT-34b: outcome — what it does now, with a number if you have one -->
-        <p class="outcome">
-          Two games built on IMDb data. In HiLo you pick which
-          movie has more IMDb votes; in Guessr you pin where a
-          movie is set on a map, with the setting supplied by
-          Gemini. Scores feed per-game leaderboards and coins for
-          a cosmetics shop, with the frontend on Vercel and the
-          API on Render.
-        </p>
-        <!-- EDIT-34c: what you personally built -->
-        <p class="owned">
-          <b>I built</b> the leaderboards (model, routes, and
-          page), the admin dashboard and its score charts, the
-          HiLo movie-fetch route, and the Vercel and Render
-          deployment.
-        </p>
-        <ul class="stack">
-          <li>JavaScript</li><li>React</li><li>Express</li><li>MongoDB</li><li>Gemini API</li>
-        </ul>
-        <div class="proj-links">
-          <a href="https://cool-movie-gamez.vercel.app">Live app</a>
-          <a href="https://github.com/knguyen0923/CoolMovieGamez">Source</a>
+        <div class="proj-main">
+          <header class="proj-head">
+            <h3>Fih</h3>
+            <span class="status status--progress">In hardware bring-up</span>
+          </header>
+          <p class="problem">A voice assistant with no local server, no relay machine, and no wake-word engine — just an ESP32 and a button.</p>
+          <p class="outcome">Push to talk, release, hear a spoken reply. Between questions it's an ordinary Bluetooth speaker, with two DC motors that speed up and slow down against whatever's playing.</p>
+        </div>
+        <div class="proj-side">
+          <p class="owned"><b>I built</b> all of the firmware: switching one radio between Bluetooth and WiFi, streaming audio to and from Gemini, the WiFi setup hotspot, and 65 tests across desktop and device.</p>
+          <footer class="proj-foot">
+            <ul class="stack"><li>C++</li><li>ESP32</li><li>Gemini API</li><li>Bluetooth A2DP</li></ul>
+            <div class="proj-links">
+            <a href="https://github.com/knguyen0923/Fih">Source</a>
+            <button class="linkish" type="button" data-graph="fih">Show in graph</button>
+            <button class="linkish" type="button" data-writeup="wu-fih">Read the write-up</button>
+            </div>
+          </footer>
         </div>
       </div>
     </article>
@@ -1133,8 +1195,8 @@ footer{
 <!-- ============ AMA ============ -->
 <section id="experience">
   <div class="band">
-    <h2>The longer version</h2>
-    <p>Open one to read how it actually went.</p>
+    <h2>Write-ups</h2>
+    <p>The longer version of three projects. Open one to read how it actually went.</p>
   </div>
 
   <div class="ama">
@@ -1156,7 +1218,7 @@ footer{
       </div>
     -->
 
-    <div class="role-row">
+    <div class="role-row" id="wu-equimetrics">
       <button class="role-head" aria-expanded="true" aria-controls="p1">
         <span class="logo">EM</span>
         <span class="role-title">Equi-Metrics <span class="role-co">· capstone, then shipped</span></span>
@@ -1237,15 +1299,16 @@ footer{
           </div>
           <!-- EDIT-20: PHOTO SLOT — model comparison plots, feature importance charts,
                a screenshot of the deployed app -->
-          <div class="shots">
+          <!-- PHOTO SLOTS: uncomment and replace each .shot text with an <img>
+<div class="shots">
             <div class="shot">Photo slot</div>
             <div class="shot">Photo slot</div>
-          </div>
+          </div> -->
         </div>
       </div></div>
     </div>
 
-    <div class="role-row">
+    <div class="role-row" id="wu-fih">
       <button class="role-head" aria-expanded="false" aria-controls="p2">
         <span class="logo">FH</span>
         <span class="role-title">Fih <span class="role-co">· ESP32 voice assistant</span></span>
@@ -1303,16 +1366,17 @@ footer{
             </p>
           </div>
           <!-- EDIT-24: PHOTO SLOT — wiring, breadboard, the enclosure, the fish -->
-          <div class="shots">
+          <!-- PHOTO SLOTS: uncomment and replace each .shot text with an <img>
+<div class="shots">
             <div class="shot">Photo slot</div>
             <div class="shot">Photo slot</div>
             <div class="shot">Photo slot</div>
-          </div>
+          </div> -->
         </div>
       </div></div>
     </div>
 
-    <div class="role-row">
+    <div class="role-row" id="wu-synthony">
       <button class="role-head" aria-expanded="false" aria-controls="p3">
         <span class="logo">SY</span>
         <span class="role-title">Synthony <span class="role-co">· audio to sheet music</span></span>
@@ -1370,10 +1434,11 @@ footer{
           </div>
           <!-- EDIT-28: PHOTO SLOT — the three score outputs side by side is the
                strongest possible image for this project -->
-          <div class="shots">
+          <!-- PHOTO SLOTS: uncomment and replace each .shot text with an <img>
+<div class="shots">
             <div class="shot">Photo slot</div>
             <div class="shot">Photo slot</div>
-          </div>
+          </div> -->
         </div>
       </div></div>
     </div>
@@ -1381,11 +1446,22 @@ footer{
   </div>
 </section>
 
-<footer>
+<!-- ============ CLOSING ============ -->
+<section class="tile tile--ink closing" id="contact">
+  <h2>If something here is close to what your team works on, I'd like to hear about it.</h2>
+  <div class="links">
+    <a class="links--primary" href="mailto:knguyen3159@gmail.com">Email me</a>
+    <button class="copy-email" type="button" data-email="knguyen3159@gmail.com">Copy email</button>
+    <a href="https://github.com/knguyen0923">GitHub</a>
+  </div>
+</section>
+
+<footer class="site-foot">
   <!-- EDIT-29: footer location -->
-  <span>K. Nguyen · Lynn, MA</span>
-  <span>Built from scratch. Source on GitHub.</span>
+  <span>K. Nguyen, Lynn, MA</span>
+  <a href="https://github.com/knguyen0923/knguyen0923.github.io">Source for this site</a>
 </footer>
+<p class="sr-only" id="copyStatus" aria-live="polite"></p>
 
 </div>
 
@@ -1669,6 +1745,7 @@ var GRAPH = {
   var svg = document.getElementById('graph');
   var list = document.getElementById('threadsList');
   var resetBtn = document.getElementById('graphReset');
+  var gotoEl = document.getElementById('graphGoto');
   if (!svg) return;
 
   var NS = 'http://www.w3.org/2000/svg';
@@ -1991,6 +2068,13 @@ var GRAPH = {
       if (n.pillEl) n.pillEl.classList.toggle('on', n === node);
     });
     svg.classList.toggle('is-focused', !!node);
+
+    // uniform connectedness: a selected project points back to its card
+    if (gotoEl) {
+      var card = node && node === pinned && node.kind === 'project' && document.getElementById('p-' + node.id);
+      gotoEl.hidden = !card;
+      if (card) { gotoEl.href = '#p-' + node.id; gotoEl.textContent = 'Go to ' + node.label; }
+    }
   }
 
   function clear() {
@@ -2119,6 +2203,15 @@ var GRAPH = {
   }
   if (resetBtn) resetBtn.addEventListener('click', resetLayout);
 
+  // cards call this from their "Show in graph" button
+  window.graphFocus = function (id) {
+    var n = index[id];
+    if (!n) return;
+    pinned = n;
+    clear();
+    setFocus(n);
+  };
+
   // ---- text summary, doubles as the accessible fallback -- and each pill
   // is clickable, mirroring the matching node's highlight in the graph above
   if (list) {
@@ -2144,6 +2237,79 @@ var GRAPH = {
         list.appendChild(li);
       });
   }
+})();
+
+// ---- card buttons: "Show in graph" and "Read the write-up" ---------------
+document.querySelectorAll('[data-graph]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    if (window.graphFocus) window.graphFocus(btn.getAttribute('data-graph'));
+    document.getElementById('threads').scrollIntoView({ block: 'start' });
+  });
+});
+
+document.querySelectorAll('[data-writeup]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var row = document.getElementById(btn.getAttribute('data-writeup'));
+    if (!row) return;
+    var head = row.querySelector('.role-head');
+    if (head.getAttribute('aria-expanded') !== 'true') head.click();
+    row.scrollIntoView({ block: 'start' });
+    head.focus({ preventScroll: true });
+  });
+});
+
+// ---- copy email: one click, with feedback (Tesler: the page does the work)
+document.querySelectorAll('.copy-email').forEach(function (btn) {
+  var label = btn.textContent;
+  var status = document.getElementById('copyStatus');
+  btn.addEventListener('click', function () {
+    var email = btn.getAttribute('data-email');
+    function done(ok) {
+      btn.textContent = ok ? 'Copied' : email;
+      if (status) status.textContent = ok ? 'Email address copied' : '';
+      setTimeout(function () { btn.textContent = label; }, 2000);
+    }
+    // older or locked-down browsers: copy through a hidden field; if even that
+    // fails, the button shows the address itself so it can be copied by hand
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = email;
+      t.setAttribute('readonly', '');
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(t);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  });
+});
+
+// ---- nav: mark the section you're in -----------------------------------
+(function () {
+  var links = {};
+  document.querySelectorAll('.nav-links a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if (!('IntersectionObserver' in window)) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      Object.keys(links).forEach(function (id) {
+        if (id === e.target.id) links[id].setAttribute('aria-current', 'true');
+        else links[id].removeAttribute('aria-current');
+      });
+    });
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  Object.keys(links).forEach(function (id) {
+    var sec = document.getElementById(id);
+    if (sec) obs.observe(sec);
+  });
+  var intro = document.getElementById('intro');
+  if (intro) obs.observe(intro); // no section link matches it, so all markers clear
 })();
 
 // Pause offscreen videos so a page full of loops doesn't cook a laptop.
