@@ -322,6 +322,16 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
 
 .media--tall{min-height:280px}
 .media--wide{aspect-ratio:16/9;min-height:0}
+.media--banner{aspect-ratio:3/1;min-height:0}
+/* inside a card, media keeps its own shape instead of stretching to fill */
+.proj > .media{flex:none}
+
+/* credit for temporary stock photos; media is always dark, so colors are fixed */
+.media-credit{
+  position:absolute;right:8px;bottom:8px;
+  font-size:.66rem;line-height:1.2;color:#E6EFE4;
+  background:rgba(30,43,36,.78);border-radius:2px;padding:3px 7px;
+}
 
 /* ---------- small tiles ---------- */
 
@@ -785,6 +795,7 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
   .s4,.s6,.s3{grid-column:span 2}
   .r2,.r3{grid-row:auto}
   .proj--wide .proj-body{grid-template-columns:1fr}
+  .media--banner{aspect-ratio:16/9}
   .proj--wide .proj-side{padding-top:0}
   .role-head{
     grid-template-columns:38px 1fr 18px;
@@ -961,11 +972,14 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
   <div class="bento">
 
     <article class="tile proj s6 proj--wide" id="p-equimetrics">
-      <!-- MEDIA SLOT (Video slot — demo walkthrough): when you have a clip, put this back as the
-           article's first child:
-           <div class="media media--wide"><video poster="clips/equimetrics-poster.jpg"
-             preload="none" muted loop playsinline controls>
-             <source src="clips/equimetrics.mp4" type="video/mp4"></video></div> -->
+      <!-- TEMP STOCK PHOTO: swap src for your own photo (keep the file name, or
+           update src), delete the figcaption, and update alt. For a clip instead, use
+           <video poster="images/equimetrics.jpg" preload="none" muted loop playsinline controls>
+           <source src="clips/equimetrics.mp4" type="video/mp4"></video> -->
+      <figure class="media media--banner">
+        <img src="images/equimetrics.jpg" alt="A field of racehorses and jockeys rounding a dirt track turn" width="1800" height="600" loading="lazy" decoding="async">
+        <figcaption class="media-credit">Stock photo by Jeff Griffith, Unsplash</figcaption>
+      </figure>
       <div class="proj-body">
         <div class="proj-main">
           <header class="proj-head">
@@ -992,11 +1006,14 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
     </article>
 
     <article class="tile proj s3" id="p-pikarag">
-      <!-- MEDIA SLOT (Video slot — /ask answering a VGC question): when you have a clip, put this back as the
-           article's first child:
-           <div class="media media--wide"><video poster="clips/pikarag-poster.jpg"
-             preload="none" muted loop playsinline controls>
-             <source src="clips/pikarag.mp4" type="video/mp4"></video></div> -->
+      <!-- TEMP STOCK PHOTO: swap src for your own photo (keep the file name, or
+           update src), delete the figcaption, and update alt. For a clip instead, use
+           <video poster="images/pikarag.jpg" preload="none" muted loop playsinline controls>
+           <source src="clips/pikarag.mp4" type="video/mp4"></video> -->
+      <figure class="media media--wide">
+        <img src="images/pikarag.jpg" alt="A game controller on a wooden table under teal and red light" width="1200" height="675" loading="lazy" decoding="async">
+        <figcaption class="media-credit">Stock photo by Alexey Savchenko, Unsplash</figcaption>
+      </figure>
       <div class="proj-body">
         <div class="proj-main">
           <header class="proj-head">
@@ -1020,11 +1037,14 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
     </article>
 
     <article class="tile proj s3" id="p-xpagents">
-      <!-- MEDIA SLOT (Video slot — agents exploring a gridworld): when you have a clip, put this back as the
-           article's first child:
-           <div class="media media--wide"><video poster="clips/xpagents-poster.jpg"
-             preload="none" muted loop playsinline controls>
-             <source src="clips/xpagents.mp4" type="video/mp4"></video></div> -->
+      <!-- TEMP STOCK PHOTO: swap src for your own photo (keep the file name, or
+           update src), delete the figcaption, and update alt. For a clip instead, use
+           <video poster="images/xpagents.jpg" preload="none" muted loop playsinline controls>
+           <source src="clips/xpagents.mp4" type="video/mp4"></video> -->
+      <figure class="media media--wide">
+        <img src="images/xpagents.jpg" alt="A hedge maze seen from above, split into walled rooms" width="1200" height="675" loading="lazy" decoding="async">
+        <figcaption class="media-credit">Stock photo by Rafif Prawira, Unsplash</figcaption>
+      </figure>
       <div class="proj-body">
         <div class="proj-main">
           <header class="proj-head">
@@ -1048,11 +1068,14 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
     </article>
 
     <article class="tile proj s3" id="p-synthony">
-      <!-- MEDIA SLOT (Video slot — transcription run): when you have a clip, put this back as the
-           article's first child:
-           <div class="media media--wide"><video poster="clips/synthony-poster.jpg"
-             preload="none" muted loop playsinline controls>
-             <source src="clips/synthony.mp4" type="video/mp4"></video></div> -->
+      <!-- TEMP STOCK PHOTO: swap src for your own photo (keep the file name, or
+           update src), delete the figcaption, and update alt. For a clip instead, use
+           <video poster="images/synthony.jpg" preload="none" muted loop playsinline controls>
+           <source src="clips/synthony.mp4" type="video/mp4"></video> -->
+      <figure class="media media--wide">
+        <img src="images/synthony.jpg" alt="Sheet music resting on the keys of a grand piano" width="1200" height="675" loading="lazy" decoding="async">
+        <figcaption class="media-credit">Stock photo by Maksym Kaharlytskyi, Unsplash</figcaption>
+      </figure>
       <div class="proj-body">
         <div class="proj-main">
           <header class="proj-head">
@@ -1076,11 +1099,14 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
     </article>
 
     <article class="tile proj s3" id="p-snackshot">
-      <!-- MEDIA SLOT (Video slot — photo in, macros out): when you have a clip, put this back as the
-           article's first child:
-           <div class="media media--wide"><video poster="clips/snackshot-poster.jpg"
-             preload="none" muted loop playsinline controls>
-             <source src="clips/snackshot.mp4" type="video/mp4"></video></div> -->
+      <!-- TEMP STOCK PHOTO: swap src for your own photo (keep the file name, or
+           update src), delete the figcaption, and update alt. For a clip instead, use
+           <video poster="images/snackshot.jpg" preload="none" muted loop playsinline controls>
+           <source src="clips/snackshot.mp4" type="video/mp4"></video> -->
+      <figure class="media media--wide">
+        <img src="images/snackshot.jpg" alt="A plate of rice, salad and stew with a fork and knife, from above" width="1200" height="675" loading="lazy" decoding="async">
+        <figcaption class="media-credit">Stock photo by Michael Navarro, Unsplash</figcaption>
+      </figure>
       <div class="proj-body">
         <div class="proj-main">
           <header class="proj-head">
@@ -1104,11 +1130,14 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
     </article>
 
     <article class="tile proj s3" id="p-coolmoviegamez">
-      <!-- MEDIA SLOT (Video slot — walkthrough): when you have a clip, put this back as the
-           article's first child:
-           <div class="media media--wide"><video poster="clips/coolmoviegamez-poster.jpg"
-             preload="none" muted loop playsinline controls>
-             <source src="clips/coolmoviegamez.mp4" type="video/mp4"></video></div> -->
+      <!-- TEMP STOCK PHOTO: swap src for your own photo (keep the file name, or
+           update src), delete the figcaption, and update alt. For a clip instead, use
+           <video poster="images/coolmoviegamez.jpg" preload="none" muted loop playsinline controls>
+           <source src="clips/coolmoviegamez.mp4" type="video/mp4"></video> -->
+      <figure class="media media--wide">
+        <img src="images/coolmoviegamez.jpg" alt="An empty cinema with rows of red seats facing the screen" width="1200" height="675" loading="lazy" decoding="async">
+        <figcaption class="media-credit">Stock photo by wong zihoo, Unsplash</figcaption>
+      </figure>
       <div class="proj-body">
         <div class="proj-main">
           <header class="proj-head">
@@ -1133,11 +1162,10 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
     </article>
 
     <article class="tile proj s3" id="p-portfolio">
-      <!-- MEDIA SLOT (Video slot — the graph being dragged around): when you have a clip, put this back as the
-           article's first child:
-           <div class="media media--wide"><video poster="clips/portfolio-poster.jpg"
-             preload="none" muted loop playsinline controls>
-             <source src="clips/portfolio.mp4" type="video/mp4"></video></div> -->
+      <!-- REAL SCREENSHOT of the graph on this page. Swap for a clip of it being dragged if you like. -->
+      <figure class="media media--wide">
+        <img src="images/portfolio.jpg" alt="The concept graph from this page, linking projects to the ideas they use" width="1200" height="675" loading="lazy" decoding="async">
+      </figure>
       <div class="proj-body">
         <div class="proj-main">
           <header class="proj-head">
@@ -1161,11 +1189,14 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
     </article>
 
     <article class="tile proj s6 proj--wide" id="p-fih">
-      <!-- MEDIA SLOT (Video slot — the fish, talking): when you have a clip, put this back as the
-           article's first child:
-           <div class="media media--wide"><video poster="clips/fih-poster.jpg"
-             preload="none" muted loop playsinline controls>
-             <source src="clips/fih.mp4" type="video/mp4"></video></div> -->
+      <!-- TEMP STOCK PHOTO: swap src for your own photo (keep the file name, or
+           update src), delete the figcaption, and update alt. For a clip instead, use
+           <video poster="images/fih.jpg" preload="none" muted loop playsinline controls>
+           <source src="clips/fih.mp4" type="video/mp4"></video> -->
+      <figure class="media media--banner">
+        <img src="images/fih.jpg" alt="A breadboard covered in jumper wires and components" width="1800" height="600" loading="lazy" decoding="async">
+        <figcaption class="media-credit">Stock photo by Moe Salih, Unsplash</figcaption>
+      </figure>
       <div class="proj-body">
         <div class="proj-main">
           <header class="proj-head">
