@@ -766,7 +766,7 @@ footer{
     </div>
     <div class="meta">
       <!-- EDIT-04: location -->
-      <span>[City, State]</span>
+      <span>Lynn, MA</span>
       <span>Python · C++ · TypeScript</span>
       <!-- EDIT-05: what you're actually looking for -->
       <span><b>Open to</b> new-grad ML and backend roles</span>
@@ -808,10 +808,11 @@ footer{
     <p>Looking for a team where I can own a model and the service around it.</p>
     <div class="links">
       <!-- EDIT-10: email -->
-      <a class="links--primary" href="mailto:you@example.com">Email me</a>
+      <a class="links--primary" href="mailto:knguyen3159@gmail.com">Email me</a>
       <a href="https://github.com/knguyen0923">GitHub</a>
-      <!-- EDIT-11: linkedin -->
+      <!-- EDIT-11: linkedin — hidden until there is a real profile URL; uncomment and fill in
       <a href="https://linkedin.com/in/">LinkedIn</a>
+      -->
       <a href="Kenneth_Nguyen_Resume.pdf">Resume</a>
     </div>
   </section>
@@ -866,8 +867,11 @@ footer{
         <p class="outcome">
           Elo ratings plus sire, damsire, and dam features trained across
           XGBRanker, CatBoost, LightGBM, and a tuned neural net. XGBRanker
-          serves live inference.
-          <!-- EDIT-13: ADD the number. Ranking accuracy, NDCG, top-3 hit rate,
+          serves live inference. An LLM layer explains each prediction, and
+          the fact-checker I built around it cut unsupported claims from 15.6%
+          of generated claims to 0% of shown claims on a 50-race eval.
+          <!-- EDIT-13 (filled with the fact-checker eval; swap in a ranking metric
+               once XGBRanker is retrained after the leak/alignment fixes): ADD the number. Ranking accuracy, NDCG, top-3 hit rate,
                whatever you measured. This line is where a recruiter decides
                whether to keep reading. -->
         </p>
@@ -945,11 +949,28 @@ footer{
       <div class="proj-body">
         <h3>PikaRAG</h3>
         <!-- EDIT-30a: problem — what was hard or missing before this existed -->
-        <p class="problem">[What problem is PikaRAG solving? One or two sentences.]</p>
+        <p class="problem">
+          Competitive Pokémon questions need two kinds of answer:
+          facts about sets and usage, which a language model will
+          happily make up, and damage numbers, which have to be
+          exactly right.
+        </p>
         <!-- EDIT-30b: outcome — what it does now, with a number if you have one -->
-        <p class="outcome">[What does it do, and how well? Add a measured result.]</p>
+        <p class="outcome">
+          A Discord bot that answers VGC questions from retrieved
+          PokéAPI and Pikalytics data with cited sources, refuses
+          out-of-domain questions, and sends damage math to a
+          ported calculator instead of the model. Entity-aware
+          filtering took retrieval recall@5 from 46/48 to 48/48 on
+          its golden Q&amp;A set, at $0 per query on a self-hosted
+          model.
+        </p>
         <!-- EDIT-30c: what you personally built -->
-        <p class="owned"><b>I built</b> [the parts you owned].</p>
+        <p class="owned">
+          <b>I built</b> the hybrid BM25 and vector retrieval, the
+          damage-calculator port from JavaScript to Python, the
+          data pipeline, the eval harness, and the Discord bot.
+        </p>
         <ul class="stack">
           <li>Python</li><li>ChromaDB</li><li>sentence-transformers</li><li>Ollama</li><li>Discord</li>
         </ul>
@@ -967,13 +988,27 @@ footer{
       <div class="proj-body">
         <h3>SnackShot</h3>
         <!-- EDIT-31a: problem — what was hard or missing before this existed -->
-        <p class="problem">[What problem is SnackShot solving? One or two sentences.]</p>
+        <p class="problem">
+          Photo calorie trackers usually hand the whole picture to
+          one model and return a number you can't check.
+        </p>
         <!-- EDIT-31b: outcome — what it does now, with a number if you have one -->
-        <p class="outcome">[What does it do, and how well? Add a measured result.]</p>
+        <p class="outcome">
+          A Telegram bot that runs a meal photo through three
+          separate stages: food detection, portion sizing scaled
+          from a plate in frame, and a USDA FoodData Central
+          lookup, with a button to correct low-confidence matches.
+          The pipeline is covered by 102 automated tests; it
+          hasn't been run on real photos or deployed yet.
+        </p>
         <!-- EDIT-31c: what you personally built -->
-        <p class="owned"><b>I built</b> [the parts you owned].</p>
+        <p class="owned">
+          <b>I built</b> the portion and nutrition math, plate
+          detection and the Roboflow wrapper, the USDA client, and
+          the Telegram bot.
+        </p>
         <ul class="stack">
-          <li>Python</li><li>OpenCV</li><li>YOLOv8 (Roboflow)</li><li>Telegram</li>
+          <li>Python</li><li>OpenCV</li><li>Roboflow</li><li>USDA FoodData Central</li><li>Telegram</li>
         </ul>
         <div class="proj-links">
           <a href="https://github.com/knguyen0923/SnackShot">Source</a>
@@ -989,11 +1024,28 @@ footer{
       <div class="proj-body">
         <h3>XP</h3>
         <!-- EDIT-32a: problem — what was hard or missing before this existed -->
-        <p class="problem">[What problem is XP solving? One or two sentences.]</p>
+        <p class="problem">
+          An exploration bonus is usually tested on the task it
+          was tuned for. XP asks when it actually pays off, and
+          where it breaks once the world moves away from those
+          conditions.
+        </p>
         <!-- EDIT-32b: outcome — what it does now, with a number if you have one -->
-        <p class="outcome">[What does it do, and how well? Add a measured result.]</p>
+        <p class="outcome">
+          Compares a reward-driven agent with the same agent plus
+          an uncertainty bonus across a changing bandit, MiniGrid,
+          and Pokémon Showdown battles, each tuned once, frozen,
+          and scored on held-out seeds with bootstrap CIs. On
+          MultiRoom the bonus reached 95% success in 0.70M steps
+          against 2.23M, faster on 10 of 10 seeds; DoorKey and
+          Showdown were ties.
+        </p>
         <!-- EDIT-32c: what you personally built -->
-        <p class="owned"><b>I built</b> [the parts you owned].</p>
+        <p class="owned">
+          <b>I built</b> the tune-freeze-evaluate protocol, the
+          bandit, PPO and RND agents, the Showdown environment,
+          and the bootstrap statistics.
+        </p>
         <ul class="stack">
           <li>Python</li><li>PyTorch</li><li>MiniGrid</li><li>poke-env</li>
         </ul>
@@ -1011,11 +1063,25 @@ footer{
       <div class="proj-body">
         <h3>Portfolio</h3>
         <!-- EDIT-33a: problem — what was hard or missing before this existed -->
-        <p class="problem">[What problem is Portfolio solving? One or two sentences.]</p>
+        <p class="problem">
+          A list of repo links doesn't show what connects the
+          projects, or which ideas keep coming back across them.
+        </p>
         <!-- EDIT-33b: outcome — what it does now, with a number if you have one -->
-        <p class="outcome">[What does it do, and how well? Add a measured result.]</p>
+        <p class="outcome">
+          A single HTML file with no build step or framework. Its
+          centerpiece is a graph linking 8 projects to the 13
+          concepts they use, laid out from a fixed seed so it
+          lands the same way every load, with draggable nodes and
+          a reset. Light and dark themes follow the OS and
+          remember a manual choice.
+        </p>
         <!-- EDIT-33c: what you personally built -->
-        <p class="owned"><b>I built</b> [the parts you owned].</p>
+        <p class="owned">
+          <b>I built</b> the page, the concept graph and its
+          seeded layout, the theme toggle, and the Python scripts
+          that generate the graph data and QR code.
+        </p>
         <ul class="stack">
           <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li>
         </ul>
@@ -1033,15 +1099,31 @@ footer{
       <div class="proj-body">
         <h3>CoolMovieGamez</h3>
         <!-- EDIT-34a: problem — what was hard or missing before this existed -->
-        <p class="problem">[What problem is CoolMovieGamez solving? One or two sentences.]</p>
+        <p class="problem">
+          A CSC 300 team project: a site of movie mini-games with
+          accounts, coins, and leaderboards.
+        </p>
         <!-- EDIT-34b: outcome — what it does now, with a number if you have one -->
-        <p class="outcome">[What does it do, and how well? Add a measured result.]</p>
+        <p class="outcome">
+          Two games built on IMDb data. In HiLo you pick which
+          movie has more IMDb votes; in Guessr you pin where a
+          movie is set on a map, with the setting supplied by
+          Gemini. Scores feed per-game leaderboards and coins for
+          a cosmetics shop, with the frontend on Vercel and the
+          API on Render.
+        </p>
         <!-- EDIT-34c: what you personally built -->
-        <p class="owned"><b>I built</b> [the parts you owned].</p>
+        <p class="owned">
+          <b>I built</b> the leaderboards (model, routes, and
+          page), the admin dashboard and its score charts, the
+          HiLo movie-fetch route, and the Vercel and Render
+          deployment.
+        </p>
         <ul class="stack">
-          <li>JavaScript</li><li>[stack]</li>
+          <li>JavaScript</li><li>React</li><li>Express</li><li>MongoDB</li><li>Gemini API</li>
         </ul>
         <div class="proj-links">
+          <a href="https://cool-movie-gamez.vercel.app">Live app</a>
           <a href="https://github.com/knguyen0923/CoolMovieGamez">Source</a>
         </div>
       </div>
@@ -1082,7 +1164,7 @@ footer{
         <span class="role-title">Equi-Metrics <span class="role-co">· capstone, then shipped</span></span>
         <span class="role-stack">Python · XGBoost · FastAPI · React</span>
         <!-- EDIT-16: real dates -->
-        <span class="role-dates">[2025 — 2026]</span>
+        <span class="role-dates">2026</span>
         <span class="chev" aria-hidden="true"></span>
       </button>
       <div class="role-panel" id="p1"><div>
@@ -1102,19 +1184,40 @@ footer{
             <h4>The hardest problem I hit</h4>
             <!-- EDIT-17 -->
             <p>
-              [The honest one. Ranking problems have a specific trap —
-              leakage from future races, or a metric that looks great and
-              means nothing. Whichever it was, say what you tried first and
-              why it didn't work. This is the answer people actually read.]
+              The numbers looked better than they should have, and
+              it took two passes to find out why. The notebook
+              reported 64.8% top-1 accuracy and a live check came
+              back near 71%. My first explanation, a one-hot
+              encoding detail, accounted for the gap between them
+              but not for why both were so high. When I scored
+              single features against the betting favorite, the
+              highest RPR rating alone picked the winner 58.0% of
+              the time against the favorite's 38.9%, which very
+              likely means that rating is earned in the race being
+              predicted. Masking it dropped XGBRanker from 76.5%
+              to 31.8%. Then I found a row-alignment bug that gave
+              each runner another row's race id, pedigree and Elo,
+              so my "races" were mixed groups of runners. The fix
+              is written up: rebuild from the raw data, retrain,
+              and measure the headline numbers again.
             </p>
           </div>
           <div>
             <h4>What I'd do differently</h4>
             <!-- EDIT-18 -->
             <p>
-              [Something real. You benchmarked four models — if you'd pick a
-              different starting point now, or structure the features
-              differently, that's a strong answer.]
+              I'd score simple baselines before any model: pick
+              the betting favorite, pick the highest single
+              rating, and see what those get. That's what finally
+              exposed the RPR leak, because a lone rating beating
+              the market by 15 to 20 points isn't believable for a
+              number known before the race. My original leakage
+              check only looked at obvious post-race columns like
+              finishing time, so I'd check every feature for when
+              it actually becomes known. And I'd keep race and
+              horse ids on their own rows from the start instead
+              of joining them back by index after re-sorting,
+              which is exactly how the alignment bug got in.
             </p>
           </div>
           <div>
@@ -1142,7 +1245,7 @@ footer{
         <span class="role-title">Fih <span class="role-co">· ESP32 voice assistant</span></span>
         <span class="role-stack">C++ · ESP32 · Gemini · Bluetooth</span>
         <!-- EDIT-21: real dates -->
-        <span class="role-dates">[2026]</span>
+        <span class="role-dates">2026</span>
         <span class="chev" aria-hidden="true"></span>
       </button>
       <div class="role-panel" id="p2"><div>
@@ -1162,9 +1265,21 @@ footer{
             <h4>The hardest problem I hit</h4>
             <!-- EDIT-22 -->
             <p>
-              [Tearing WiFi and Bluetooth up and down on one radio is a real
-              constraint, and so is fitting an audio buffer in ESP32 memory.
-              Whichever bit you lost days to, that's the answer.]
+              The ESP32 has one radio, and WiFi and Bluetooth
+              Classic don't reliably share it, so every button
+              press has to shut Bluetooth down, bring WiFi up for
+              the Gemini calls, and then reverse it. The worst bug
+              came from that teardown. I used the library's
+              end(true) because the default end() doesn't release
+              the Bluetooth controller, but end(true) also sets a
+              flag nothing ever resets, so the first voice
+              interaction killed the speaker until a power cycle.
+              Five review passes confirmed end(true) freed the
+              radio; none asked whether it was safe to call twice.
+              A sixth caught it, and reading the vendored
+              ESP32-A2DP source confirmed it. The fix was
+              end(false) plus the core's btStop(), which frees the
+              radio and can still be undone.
             </p>
           </div>
           <div>
@@ -1191,7 +1306,7 @@ footer{
         <span class="role-title">Synthony <span class="role-co">· audio to sheet music</span></span>
         <span class="role-stack">Python · Source separation · MusicXML</span>
         <!-- EDIT-25: real dates -->
-        <span class="role-dates">[2026 — now]</span>
+        <span class="role-dates">2026</span>
         <span class="chev" aria-hidden="true"></span>
       </button>
       <div class="role-panel" id="p3"><div>
@@ -1210,15 +1325,36 @@ footer{
             <h4>The hardest problem I hit</h4>
             <!-- EDIT-26 -->
             <p>
-              [Difficulty tiers are the interesting question here — "easy"
-              isn't a model output, it's a decision you had to define. How did
-              you decide what to drop?]
+              Easy, Medium and Hard aren't something a model
+              outputs, so I had to define them as rules applied to
+              one full transcription. Hard is the transcription
+              as-is. Medium snaps rhythms to an eighth-note grid,
+              caps left-hand chords at three notes and narrows the
+              range; Easy snaps to quarter notes, keeps only the
+              lowest left-hand note per slot, and fits each hand
+              into an octave. That guarantees Easy has the fewest
+              notes, but not that it's easier to read, so I rated
+              all 15 outputs from 5 MAESTRO pieces myself. Easy
+              tied Medium in 3 of 5, and Hard scored lower than
+              Medium in 3, because my rules change rhythm and note
+              count but never touch what makes sight-reading hard:
+              accidentals, leaps and melodic complexity.
             </p>
           </div>
           <div>
             <h4>What I'd do differently</h4>
             <!-- EDIT-27 -->
-            <p>[Yours to answer.]</p>
+            <p>
+              I'd test against real songs from day one. Early on I
+              leaned on short synthetic sine-wave fixtures, and
+              they kept missing real bugs: an export crash on
+              irregular chord timings, thresholds that only
+              misfired at certain tempos, an octave error in
+              melody extraction. I ended up making it a rule to
+              re-run a fixed set of four real recordings after
+              every pipeline change. I'd start with that rule
+              instead of arriving at it.
+            </p>
           </div>
           <!-- EDIT-28: PHOTO SLOT — the three score outputs side by side is the
                strongest possible image for this project -->
@@ -1235,7 +1371,7 @@ footer{
 
 <footer>
   <!-- EDIT-29: footer location -->
-  <span>K. Nguyen · [City, State]</span>
+  <span>K. Nguyen · Lynn, MA</span>
   <span>Built from scratch. Source on GitHub.</span>
 </footer>
 
