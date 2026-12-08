@@ -68,7 +68,7 @@ The repo must be named exactly `knguyen0923.github.io` for GitHub Pages to serve
 
 ## Remaining work
 
-Everything technical (theme toggle, interactive concept graph, favicon, OG/Twitter tags, meta description, skip link, resume link) is done. What's left is content only the site's owner can supply — search `index.html` for `[brackets]`/`REPLACE` to find every spot:
+Everything technical (theme toggle, interactive concept graph, favicon, OG/Twitter tags, meta description, skip link) is done. What's left is content only the site's owner can supply — search `index.html` for `[brackets]`/`REPLACE` to find every spot:
 
 - [ ] Name, location, and the "open to" line in `.identity`/`.meta`
 - [ ] "Currently reading" and "currently learning" in the Currently tile
