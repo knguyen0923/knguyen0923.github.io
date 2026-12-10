@@ -910,7 +910,7 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
     <h2 id="build-h">Now building</h2>
     <p class="build-title"><a href="#p-fih">Fih</a>, a fish that talks back, running on an ESP32</p>
     <ol class="track">
-      <li class="done">Firmware and 65 tests</li>
+      <li class="done">Firmware and 68 tests</li>
       <li class="done">Mic capturing audio</li>
       <li class="current" aria-current="step">Voice round trip through Gemini</li>
       <li>Bluetooth speaker and motors</li>
@@ -984,7 +984,7 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
         <div class="proj-main">
           <header class="proj-head">
             <h3>Equi-Metrics</h3>
-            <span class="status status--live">Live</span>
+            <span class="status status--progress">Frontend live, API paused</span>
           </header>
           <p class="problem">Horse racing results depend on pedigree, past form, and the shape of the field — signals that live in different places and don't combine cleanly. Started as a capstone, became a paper at the Future Technologies Conference (Berlin, 2026), and grew into a deployed app.</p>
           <p class="outcome">Elo ratings plus sire, damsire, and dam features trained across XGBRanker, CatBoost, LightGBM, and a tuned neural net. XGBRanker serves live inference. An LLM layer explains each prediction, and the fact-checker I built around it cut unsupported claims from 15.6% of generated claims to 0% of shown claims on a 50-race eval.</p>
@@ -995,7 +995,6 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
             <ul class="stack"><li>Python</li><li>XGBoost</li><li>FastAPI</li><li>MongoDB</li><li>React</li></ul>
             <div class="proj-links">
             <a href="https://equi-metrics.vercel.app">Live app</a>
-            <a href="https://equi-metrics-api.onrender.com/docs">API docs</a>
             <a href="https://github.com/knguyen0923/Equi-Metrics">Source</a>
             <button class="linkish" type="button" data-graph="equimetrics">Show in graph</button>
             <button class="linkish" type="button" data-writeup="wu-equimetrics">Read the write-up</button>
@@ -1083,7 +1082,7 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
             <span class="status status--local">Runs locally</span>
           </header>
           <p class="problem">Learning a song by ear is slow, and the sheet music you can find is rarely at the difficulty you need.</p>
-          <p class="outcome">Takes a file, a YouTube or Spotify link, or a scanned QR code and returns three MusicXML scores at easy, medium, and hard. Full mixes get separated into stems and rearranged for two hands.</p>
+          <p class="outcome">Takes a file, a YouTube or Spotify link, or a scanned QR code and returns three MusicXML scores at easy, medium, and hard. Full mixes get separated into stems and rearranged for two hands. On 5 held-out MAESTRO piano clips (7,707 notes), transcription scored 0.956 F1.</p>
         </div>
         <div class="proj-side">
           <footer class="proj-foot">
@@ -1207,7 +1206,7 @@ section[id],article[id],.role-row[id]{scroll-margin-top:64px}
           <p class="outcome">Push to talk, release, hear a spoken reply. Between questions it's an ordinary Bluetooth speaker, with two DC motors that speed up and slow down against whatever's playing.</p>
         </div>
         <div class="proj-side">
-          <p class="owned"><b>I built</b> all of the firmware: switching one radio between Bluetooth and WiFi, streaming audio to and from Gemini, the WiFi setup hotspot, and 65 tests across desktop and device.</p>
+          <p class="owned"><b>I built</b> all of the firmware: switching one radio between Bluetooth and WiFi, streaming audio to and from Gemini, the WiFi setup hotspot, and 68 tests across desktop and device.</p>
           <footer class="proj-foot">
             <ul class="stack"><li>C++</li><li>ESP32</li><li>Gemini API</li><li>Bluetooth A2DP</li></ul>
             <div class="proj-links">
